@@ -13,6 +13,8 @@ import { DeviceType, PaymentStatus } from '../../../types';
 import { RootStackParamList } from '../../../navigation/types';
 import { LivePaymentActivity } from '../../../shared/components/LivePaymentActivity';
 import { Spacer } from '../../../shared/components/Spacer';
+import { QuickActions } from '../components/QuickActions';
+import { quickActionsConfig } from '../../../shared/config/quickActions.config';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
@@ -37,6 +39,7 @@ export function HomeScreen() {
 
                 <Spacer size={25} />
                 <SectionHeader title='Quick Actions' />
+                <QuickActions data={quickActionsConfig} />
 
                 <Spacer size={25} />
                 <SectionHeader title='Recent Payments' actionLabel='View all' onActionPress={() => { }} />
