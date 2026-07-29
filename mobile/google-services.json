@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "394755626935",
+    "project_id": "remotepaybycodearchitecture",
+    "storage_bucket": "remotepaybycodearchitecture.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:394755626935:android:541b746d5f0e34dc627a32",
+        "android_client_info": {
+          "package_name": "com.rahulnikam.remotepay"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDiGnglQs3mbc4dZZ-QthzjVdvCpXAQIJE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

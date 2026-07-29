@@ -1,0 +1,79 @@
+import React from 'react';
+import { Image, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+
+import { colors, radius, shadows, spacing, typography } from '../../../theme';
+import { BottomSheet, Button, Card, SectionHeader } from '../../../shared/components';
+import { useDeviceStore } from '../../../shared/store/deviceStore';
+import { useMyDevices } from '../../devices/hooks/useDevices';
+import { DeviceType, PaymentStatus } from '../../../types';
+import { RootStackParamList } from '../../../navigation/types';
+import { LivePaymentActivity } from '../../../shared/components/LivePaymentActivity';
+
+type Nav = NativeStackNavigationProp<RootStackParamList>;
+
+export function HomeScreen() {
+    const navigation = useNavigation<Nav>();
+    const deviceId = useDeviceStore((state) => state.deviceId);
+    const deviceType = useDeviceStore((state) => state.deviceType);
+    const deviceName = useDeviceStore((state) => state.deviceName);
+    const { data, isLoading, refetch, isRefetching } = useMyDevices(deviceId);
+
+    const isPrimary = deviceType === DeviceType.PRIMARY;
+    const pairedDevice = data?.pairedDevice ?? null;
+
+    return (
+        <SafeAreaView style={styles.container} edges={['top']}>
+            <ScrollView
+                contentContainerStyle={styles.content}
+                refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
+            >
+                <LivePaymentActivity amount='250' merchantName='New Medical Store' paymentStatus={PaymentStatus.PENDING} upiId='sauravnikam@okicici' paymentTime='2026-07-29T16:32:46.631Z' onPress={() => navigation.navigate("Scanner")} />
+            </ScrollView>
+        </SafeAreaView>
+    );
+}
+
+const steps: Array<{ title: string; description: string; icon: keyof typeof Ionicons.glyphMap }> = [
+    { title: 'Scan the QR', description: 'Point your camera at a merchant UPI QR code.', icon: 'camera-outline' },
+    { title: 'Confirm amount', description: 'Review merchant details and enter the amount.', icon: 'cash-outline' },
+    { title: 'Approve remotely', description: 'Your paired device approves and completes payment.', icon: 'checkmark-done-outline' },
+];
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: colors.background,
+    },
+    content: {
+        padding: spacing.lg,
+        paddingBottom: spacing.xxxl,
+    },
+    primaryDeviceBannerContainer: {
+        ...shadows.md,
+        borderRadius: radius.lg,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+
+    }
+    ,
+    bannerTextContainer: {
+        flex: 1,
+        paddingRight: spacing.md,
+    },
+    banner: {
+        width: 150,
+        height: 150,
+        // borderRadius: radius.md,
+        // overflow: 'hidden',
+    },
+    bannerMetaText: {
+        ...typography.caption,
+        paddingTop: spacing.xs,
+        paddingBottom: spacing.md,
+    }
+});
