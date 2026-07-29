@@ -8,6 +8,7 @@ import { HistoryScreen } from '../features/history/screens/HistoryScreen';
 import { MyDevicesScreen } from '../features/devices/screens/MyDevicesScreen';
 import { SettingsScreen } from '../features/settings/screens/SettingsScreen';
 import { MainTabParamList } from './types';
+import { QRScannerScreen } from '../features/payment/screens/QRScannerScreen';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -16,6 +17,7 @@ const ICONS: Record<keyof MainTabParamList, keyof typeof Ionicons.glyphMap> = {
     History: 'time',
     Devices: 'phone-portrait',
     Settings: 'settings',
+    Scan: 'qr-code',
 };
 
 export function MainTabs() {
@@ -44,6 +46,7 @@ export function MainTabs() {
         >
             <Tab.Screen name="Home" component={HomeScreen} />
             <Tab.Screen name="History" component={HistoryScreen} />
+            <Tab.Screen name="Scan" component={QRScannerScreen} />
             <Tab.Screen name="Devices" component={MyDevicesScreen} />
             <Tab.Screen name="Settings" component={SettingsScreen} />
         </Tab.Navigator>

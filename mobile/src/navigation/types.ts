@@ -19,6 +19,7 @@ export type MainTabParamList = {
     History: undefined;
     Devices: undefined;
     Settings: undefined;
+    Scan: undefined;
 };
 
 declare global {
