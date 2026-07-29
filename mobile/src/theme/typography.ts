@@ -21,6 +21,7 @@ export const typography = {
     subhead: base(14, '500', 20, colors.textSecondary),
     footnote: base(13, '400', 18, colors.textSecondary),
     caption: base(10, '500', 16, colors.textSecondary),
+    captionSmall: base(8, '600', 16, colors.textSecondary),
     amount: base(36, '700', 42),
     bodySmall: base(12, '900', 18, colors.textSecondary),
 };

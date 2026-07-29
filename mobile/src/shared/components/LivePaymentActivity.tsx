@@ -7,6 +7,7 @@ import { DateDisplay } from "./DateDisplay";
 import { Spacer } from "./Spacer";
 import { formatCurrency } from "../utils/formatters";
 import { Chip } from "./Chip";
+import { pressableClickWithVibration } from "../utils/clicks";
 
 
 interface LivePaymentActivityProps extends UpiPaymentData {
@@ -16,8 +17,9 @@ interface LivePaymentActivityProps extends UpiPaymentData {
 }
 
 export const LivePaymentActivity = (props: LivePaymentActivityProps) => {
+
     return (
-        <Card onPress={props.onPress}>
+        <Card onPress={() => pressableClickWithVibration(props.onPress ?? (() => { }))} style={{ padding: 15 }}>
             <View style={[styles.card]}>
                 <View style={styles.merchantInfoContainer}>
                     <View style={styles.iconContainer}>

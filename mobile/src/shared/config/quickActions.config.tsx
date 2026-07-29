@@ -3,7 +3,7 @@ import { RootStackParamList } from '../../navigation/types';
 
 export type QuickActionVatiant = 'blue' | 'green' | 'orange' | 'purple';
 
-interface QuickAction {
+export interface QuickAction {
     id: string;
     title: string;
     description: string;
@@ -16,7 +16,7 @@ export const quickActionsConfig: QuickAction[] = [
     {
         id: "SCAN_QR",
         title: 'Scan QR Code',
-        description: 'Scan any merchant QR code to request payment',
+        description: 'Scan any merchant QR\nto request payment',
         icon: 'qr-code',
         redirectScreenName: "Scanner",
         variant: 'blue'
@@ -24,7 +24,7 @@ export const quickActionsConfig: QuickAction[] = [
     {
         id: "PAYMENT_HISTORY",
         title: 'Payment History',
-        description: 'View all your payment requests',
+        description: 'View all your payment\nrequests',
         icon: 'document-text-outline',
         redirectScreenName: "Scanner",
         variant: 'purple'
@@ -32,7 +32,7 @@ export const quickActionsConfig: QuickAction[] = [
     {
         id: "MY_DEVICES",
         title: 'My Devices',
-        description: 'Manage your trusted devices',
+        description: 'Manage your trusted\ndevices',
         icon: 'phone-portrait-outline',
         redirectScreenName: "Scanner",
         variant: 'green'
@@ -40,7 +40,7 @@ export const quickActionsConfig: QuickAction[] = [
     {
         id: "PAIR_DEVICE",
         title: 'Pair New Device',
-        description: 'Connecta new trusted device',
+        description: 'Connect new trusted\ndevice',
         icon: 'clipboard-outline',
         redirectScreenName: "Scanner",
         variant: 'orange'

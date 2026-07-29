@@ -6,6 +6,8 @@ export const colors = {
     successLight: '#F0FDF4',
     warning: '#F59E0B',
     warningLight: '#ffedcaac',
+    purple: '#7C3AED',
+    purpleLight: '#f1eefd',
     danger: '#DC2626',
     dangerLight: '#FEF2F2',
     neutral: '#64748B',
