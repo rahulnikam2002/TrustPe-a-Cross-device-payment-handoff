@@ -12,6 +12,7 @@ import { useMyDevices } from '../../devices/hooks/useDevices';
 import { DeviceType, PaymentStatus } from '../../../types';
 import { RootStackParamList } from '../../../navigation/types';
 import { LivePaymentActivity } from '../../../shared/components/LivePaymentActivity';
+import { Spacer } from '../../../shared/components/Spacer';
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
@@ -31,7 +32,14 @@ export function HomeScreen() {
                 contentContainerStyle={styles.content}
                 refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
             >
+                <SectionHeader title='Live Activity' actionLabel='View all' onActionPress={() => { }} />
                 <LivePaymentActivity amount='250' merchantName='New Medical Store' paymentStatus={PaymentStatus.PENDING} upiId='sauravnikam@okicici' paymentTime='2026-07-29T16:32:46.631Z' onPress={() => navigation.navigate("Scanner")} />
+
+                <Spacer size={25} />
+                <SectionHeader title='Quick Actions' />
+
+                <Spacer size={25} />
+                <SectionHeader title='Recent Payments' actionLabel='View all' onActionPress={() => { }} />
             </ScrollView>
         </SafeAreaView>
     );
