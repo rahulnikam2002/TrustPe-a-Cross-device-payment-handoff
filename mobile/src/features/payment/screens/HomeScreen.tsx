@@ -16,7 +16,8 @@ import { Spacer } from "../../../shared/components/Spacer";
 import { QuickActions } from "../components/QuickActions";
 import { quickActionsConfig } from "../../../shared/config/quickActions.config";
 import { TrustedDevicePanel } from "../../../shared/components/TrustedDevicePanel";
-import { trustedDevicesDummyData } from "../../../shared/data/dummyData";
+import { recentPaymentsDummyData, trustedDevicesDummyData } from "../../../shared/data/dummyData";
+import { RecentPayments } from "../../../shared/components/RecentPayments";
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
@@ -41,6 +42,7 @@ export function HomeScreen() {
           amount="250"
           merchantName="New Medical Store"
           paymentStatus={PaymentStatus.PENDING}
+          categoryOfPayment="Healthcare"
           upiId="sauravnikam@okicici"
           paymentTime="2026-07-29T16:32:46.631Z"
           onPress={() => navigation.navigate("Scanner")}
@@ -50,11 +52,12 @@ export function HomeScreen() {
         <SectionHeader title="Quick Actions" />
         <QuickActions data={quickActionsConfig} />
 
-        <Spacer size={10} />
+        <SectionHeader title="Trusted Devices" actionLabel="View all" onActionPress={() => {}} />
         <TrustedDevicePanel data={trustedDevicesDummyData} />
 
         <Spacer size={20} />
         <SectionHeader title="Recent Payments" actionLabel="View all" onActionPress={() => {}} />
+        <RecentPayments data={recentPaymentsDummyData} />
       </ScrollView>
     </SafeAreaView>
   );
