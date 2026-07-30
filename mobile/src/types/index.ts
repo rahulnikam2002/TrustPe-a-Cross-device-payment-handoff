@@ -15,6 +15,29 @@ export enum PaymentStatus {
     CANCELLED = 'Cancelled',
 }
 
+export type categoryOfPayment =
+    | "Grocery Shop"
+    | "Store"
+    | "Restaurant"
+    | "Online Shopping"
+    | "Travel"
+    | "Entertainment"
+    | "Fule"
+    | "Utilities"
+    | "Education"
+    | "Healthcare"
+    | "Transport"
+    | "Banking"
+    | "Business"
+    | "Mobile Recharge"
+    | "Finance"
+    | "Shopping Mall"
+    | "Home Services"
+    | "Courier"
+    | "Bills"
+    | "Other";
+
+
 export interface UpiPaymentData {
     upiId: string;
     merchantName: string;
@@ -93,4 +116,13 @@ export interface TrustedDevice {
     lastSynced: string;
     manageHandlerScreen: keyof RootStackParamList;
     status: TrustedDeviceOnlineStatus;
+}
+
+
+export interface Payment extends UpiPaymentData {
+    categoryOfPayment: categoryOfPayment;
+    paymentStatus: PaymentStatus
+    paymentTime?: string
+    onPress?: () => void
+    redirectScreen?: keyof RootStackParamList
 }
