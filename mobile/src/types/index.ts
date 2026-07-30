@@ -1,3 +1,5 @@
+import { RootStackParamList } from "../navigation/types";
+
 export enum DeviceType {
     PRIMARY = 'PRIMARY',
     PAYMENT = 'PAYMENT',
@@ -81,3 +83,14 @@ export interface ApiResponse<T = unknown> {
     };
 }
 
+
+export type TrustedDeviceOnlineStatus = "Online" | "Offline"
+export type TrustedDeviceType = "Android" | "iOS"
+
+export interface TrustedDevice {
+    deviceType: TrustedDeviceType;
+    deviceName: string;
+    lastSynced: string;
+    manageHandlerScreen: keyof RootStackParamList;
+    status: TrustedDeviceOnlineStatus;
+}
