@@ -55,46 +55,46 @@ export function AmountScreen() {
                 behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
                 <DismissKeyboardView>
-                <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-                    <Text style={typography.title2}>Payment Details</Text>
-                    <Text style={[typography.body, styles.subtitle]}>Review the merchant and confirm the amount.</Text>
+                    <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+                        <Text style={typography.title2}>Payment Details</Text>
+                        <Text style={[typography.body, styles.subtitle]}>Review the merchant and confirm the amount.</Text>
 
-                    <Card style={styles.merchantCard}>
-                        <View style={styles.merchantRow}>
-                            <View style={styles.merchantIcon}>
-                                <Ionicons name="storefront-outline" size={20} color={colors.primary} />
+                        <Card style={styles.merchantCard}>
+                            <View style={styles.merchantRow}>
+                                <View style={styles.merchantIcon}>
+                                    <Ionicons name="storefront-outline" size={20} color={colors.primary} />
+                                </View>
+                                <View style={styles.merchantInfo}>
+                                    <Text style={typography.headline}>{upiData.merchantName || upiData.upiId}</Text>
+                                    <Text style={typography.footnote}>{upiData.upiId}</Text>
+                                </View>
                             </View>
-                            <View style={styles.merchantInfo}>
-                                <Text style={typography.headline}>{upiData.merchantName || upiData.upiId}</Text>
-                                <Text style={typography.footnote}>{upiData.upiId}</Text>
-                            </View>
-                        </View>
-                        {upiData.note ? (
-                            <View style={styles.noteRow}>
-                                <Text style={typography.caption}>NOTE</Text>
-                                <Text style={typography.body}>{upiData.note}</Text>
-                            </View>
-                        ) : null}
-                    </Card>
+                            {upiData.note ? (
+                                <View style={styles.noteRow}>
+                                    <Text style={typography.caption}>NOTE</Text>
+                                    <Text style={typography.body}>{upiData.note}</Text>
+                                </View>
+                            ) : null}
+                        </Card>
 
-                    <Input
-                        label="Amount (₹)"
-                        value={amount}
-                        onChangeText={setAmount}
-                        keyboardType="decimal-pad"
-                        placeholder="0.00"
-                        icon="cash-outline"
-                        style={styles.amountInput}
-                    />
+                        <Input
+                            label="Amount (₹)"
+                            value={amount}
+                            onChangeText={setAmount}
+                            keyboardType="decimal-pad"
+                            placeholder="0.00"
+                            icon="cash-outline"
+                            style={styles.amountInput}
+                        />
 
-                    <Button title="Send to Paired Device" onPress={handleSend} loading={isPending} />
-                    <Button
-                        title="Cancel"
-                        variant="ghost"
-                        onPress={() => navigation.goBack()}
-                        style={styles.cancelButton}
-                    />
-                </ScrollView>
+                        <Button title="Send to Paired Device" onPress={handleSend} loading={isPending} />
+                        <Button
+                            title="Cancel"
+                            variant="ghost"
+                            onPress={() => navigation.goBack()}
+                            style={styles.cancelButton}
+                        />
+                    </ScrollView>
                 </DismissKeyboardView>
             </KeyboardAvoidingView>
         </SafeAreaView>
