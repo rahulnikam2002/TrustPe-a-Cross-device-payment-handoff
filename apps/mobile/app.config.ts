@@ -35,7 +35,7 @@ const config: ExpoConfig = {
       "android.permission.RECORD_AUDIO",
     ],
     package: APPLICATION_CONFIG.package,
-    googleServicesFile: "./google-services.json",
+    googleServicesFile: process.env.GOOGLE_SERVICES_JSON ?? "./google-services.json",
   },
   web: {
     favicon: "./assets/favicon.png",
