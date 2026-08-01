@@ -3,4 +3,5 @@ export const APPLICATION_CONFIG = {
     slug: "trustpe",
     scheme: "trustpe",
     package: "com.trustpe.app",
+    bundleIdentifier: "com.trustpe.app",
 }

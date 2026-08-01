@@ -13,6 +13,7 @@ const config: ExpoConfig = {
   userInterfaceStyle: "light",
   ios: {
     supportsTablet: true,
+    bundleIdentifier: APPLICATION_CONFIG.bundleIdentifier,
     infoPlist: {
       NSCameraUsageDescription:
         "Camera is used to scan UPI QR codes.",
