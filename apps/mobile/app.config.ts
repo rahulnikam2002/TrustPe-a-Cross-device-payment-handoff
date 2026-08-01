@@ -57,7 +57,7 @@ const config: ExpoConfig = {
   ],
   extra: {
     eas: {
-      projectId: "8f40f676-4ec3-4c47-bcdb-69e2d7ec87cb",
+      projectId: "cd1cc0fb-3b71-41ca-9770-10f95a94bd4f",
     },
   },
   owner: "rahulnikam",
