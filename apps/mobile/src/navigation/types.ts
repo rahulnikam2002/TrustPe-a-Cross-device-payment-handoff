@@ -12,6 +12,7 @@ export type RootStackParamList = {
     JoinDevice: undefined;
     Profile: undefined;
     About: undefined;
+    Login: undefined;
 };
 
 export type MainTabParamList = {

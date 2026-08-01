@@ -1,9 +1,11 @@
 import React from "react";
-import { ActivityIndicator, Pressable, StyleProp, StyleSheet, Text, ViewStyle } from "react-native";
+import { ActivityIndicator, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { colors, typography } from "../../theme";
 
 type ButtonVariant = "primary" | "secondary" | "outline" | "danger";
 type ButtonSize = "sm" | "md" | "lg";
+type IconPosition = "left" | "right" | "extreme-left" | "extreme-right";
 
 interface ButtonProps {
   title: string;
@@ -16,6 +18,11 @@ interface ButtonProps {
   style?: StyleProp<ViewStyle>;
   textColor?: string;
   elevation?: number;
+
+  icon?: keyof typeof Ionicons.glyphMap;
+  iconPosition?: IconPosition;
+  iconSize?: number;
+  iconColor?: string;
 }
 
 const variantStyles = {
@@ -70,11 +77,80 @@ export const Button = ({
   style,
   textColor,
   elevation = 0,
+  icon,
+  iconPosition = "left",
+  iconSize = 20,
+  iconColor,
 }: ButtonProps) => {
   const variantStyle = variantStyles[variant];
   const sizeStyle = sizeStyles[size];
 
   const resolvedTextColor = textColor ?? variantStyle.textColor;
+
+  const iconComponent = icon ? <Ionicons name={icon} size={iconSize} color={iconColor ?? resolvedTextColor} /> : null;
+
+  const text = (
+    <Text
+      style={[
+        sizeStyle.textStyle,
+        styles.text,
+        {
+          color: resolvedTextColor,
+        },
+      ]}
+    >
+      {title}
+    </Text>
+  );
+
+  const renderContent = () => {
+    if (loading) {
+      return <ActivityIndicator color={resolvedTextColor} />;
+    }
+
+    switch (iconPosition) {
+      case "left":
+        return (
+          <View style={styles.inlineContainer}>
+            {iconComponent && <View style={styles.leftSpacing}>{iconComponent}</View>}
+            {text}
+          </View>
+        );
+
+      case "right":
+        return (
+          <View style={styles.inlineContainer}>
+            {text}
+            {iconComponent && <View style={styles.rightSpacing}>{iconComponent}</View>}
+          </View>
+        );
+
+      case "extreme-left":
+        return (
+          <View style={styles.extremeContainer}>
+            <View style={styles.extremeSide}>{iconComponent}</View>
+
+            <View style={styles.centerContent}>{text}</View>
+
+            <View style={styles.extremeSide} />
+          </View>
+        );
+
+      case "extreme-right":
+        return (
+          <View style={styles.extremeContainer}>
+            <View style={styles.extremeSide} />
+
+            <View style={styles.centerContent}>{text}</View>
+
+            <View style={styles.extremeSide}>{iconComponent}</View>
+          </View>
+        );
+
+      default:
+        return text;
+    }
+  };
 
   return (
     <Pressable
@@ -87,7 +163,13 @@ export const Button = ({
           borderColor: variantStyle.borderColor,
           paddingVertical: sizeStyle.paddingVertical,
           paddingHorizontal: sizeStyle.paddingHorizontal,
+
           elevation,
+
+          // Android
+          ...(elevation > 0 && {
+            elevation,
+          }),
 
           // iOS
           shadowColor: "#000",
@@ -95,7 +177,7 @@ export const Button = ({
             width: 0,
             height: elevation / 2,
           },
-          shadowOpacity: elevation === 0 ? 0 : 0.15,
+          shadowOpacity: elevation > 0 ? 0.15 : 0,
           shadowRadius: elevation,
         },
         fullWidth ? styles.fullWidth : styles.autoWidth,
@@ -104,21 +186,7 @@ export const Button = ({
         style,
       ]}
     >
-      {loading ? (
-        <ActivityIndicator color={resolvedTextColor} />
-      ) : (
-        <Text
-          style={[
-            sizeStyle.textStyle,
-            styles.text,
-            {
-              color: resolvedTextColor,
-            },
-          ]}
-        >
-          {title}
-        </Text>
-      )}
+      {renderContent()}
     </Pressable>
   );
 };
@@ -141,6 +209,38 @@ const styles = StyleSheet.create({
 
   text: {
     fontWeight: "600",
+  },
+
+  inlineContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  leftSpacing: {
+    marginRight: 8,
+  },
+
+  rightSpacing: {
+    marginLeft: 8,
+  },
+
+  extremeContainer: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  extremeSide: {
+    width: 24,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  centerContent: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   pressed: {

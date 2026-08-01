@@ -1,0 +1,28 @@
+{
+	"name": "trustpe",
+	"private": true,
+	"version": "1.0.0",
+	"packageManager": "pnpm@10.33.0",
+	"license": "ISC",
+	"scripts": {
+		"dev": "lerna run dev --parallel",
+		"build": "lerna run build",
+		"lint": "lerna run lint",
+		"test": "lerna run test",
+		"typecheck": "lerna run typecheck",
+		"clean": "lerna run clean",
+		"format": "lerna run format"
+	},
+	"devDependencies": {
+		"@semantic-release/changelog": "^6.0.3",
+		"@semantic-release/commit-analyzer": "^13.0.1",
+		"@semantic-release/git": "^10.0.1",
+		"@semantic-release/github": "^12.0.8",
+		"@semantic-release/release-notes-generator": "^14.1.1",
+		"globals": "^17.7.0",
+		"lerna": "^10.0.0",
+		"semantic-release": "^25.0.5",
+		"ts-jest": "^29.4.11",
+		"typescript": "5.9.3"
+	}
+}
