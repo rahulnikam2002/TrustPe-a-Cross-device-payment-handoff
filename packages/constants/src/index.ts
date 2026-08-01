@@ -1,1 +1,6 @@
-export const APP_NAME = "TrustPe";
+export const APPLICATION_CONFIG = {
+    name: "TrustPe",
+    slug: "trustpe",
+    scheme: "trustpe",
+    package: "com.trustpe.app",
+}

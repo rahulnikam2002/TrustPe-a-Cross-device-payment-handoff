@@ -11,7 +11,6 @@ import { queryClient } from "./src/shared/services/api/queryClient";
 import { ToastHost } from "./src/shared/components/Toast";
 import { handleNotificationResponse, registerNotificationCategories } from "./src/shared/services/notifications";
 import { colors } from "./src/theme";
-import { APP_NAME } from "@trustpe/constants";
 
 export default function App() {
   const responseListener = useRef<Notifications.EventSubscription | null>(null);
@@ -26,8 +25,6 @@ export default function App() {
         handleNotificationResponse(response);
       }
     });
-
-    console.log(`${APP_NAME} app started`);
 
     return () => {
       responseListener.current?.remove();
