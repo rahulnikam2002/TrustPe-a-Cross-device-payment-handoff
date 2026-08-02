@@ -11,6 +11,9 @@ importers:
       bcryptjs:
         specifier: ^3.0.3
         version: 3.0.3
+      jsonwebtoken:
+        specifier: ^9.0.3
+        version: 9.0.3
       zod:
         specifier: ^4.4.3
         version: 4.4.3
@@ -69,6 +72,9 @@ importers:
       '@types/cookie-parser':
         specifier: ^1.4.10
         version: 1.4.10(@types/express@5.0.6)
+      '@types/jsonwebtoken':
+        specifier: ^9.0.10
+        version: 9.0.10
       cookie-parser:
         specifier: ^1.4.7
         version: 1.4.7
@@ -118,6 +124,9 @@ importers:
       '@types/swagger-ui-express':
         specifier: ^4.1.8
         version: 4.1.8
+      jsonwebtoken:
+        specifier: ^9.0.3
+        version: 9.0.3
       nodemon:
         specifier: ^3.1.14
         version: 3.1.14

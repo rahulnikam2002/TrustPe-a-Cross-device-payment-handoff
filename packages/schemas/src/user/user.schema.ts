@@ -14,4 +14,8 @@ export const LoginUserSchema = z.object({
     password: z.string().min(8),
 })
 
+export const GoogleLoginSchema = z.object({
+    googleToken: z.string(),
+});
+
 export type CreateUserDto = z.infer<typeof CreateUserSchema>;
