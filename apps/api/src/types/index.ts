@@ -3,6 +3,41 @@ export enum DeviceType {
     PAYMENT = 'PAYMENT',
 }
 
+export enum DevicePlatform {
+    ANDROID = 'ANDROID',
+    IOS = 'IOS',
+}
+
+export enum DeviceStatus {
+    ACTIVE = 'active',
+    INACTIVE = 'inactive',
+}
+
+export enum DevicePairRelationship {
+    SLEF = 'SELF',
+    FATHER = 'FATHER',
+    MOTHER = 'MOTHER',
+    SON = 'SON',
+    DAUGHTER = 'DAUGHTER',
+    HUSBAND = 'HUSBAND',
+    WIFE = 'WIFE',
+    BROTHER = 'BROTHER',
+    SISTER = 'SISTER',
+    FRIEND = 'FRIEND',
+    GRAND_FATHER = 'GRAND_FATHER',
+    GRAND_MOTHER = 'GRAND_MOTHER',
+    GRAND_SON = 'GRAND_SON',
+    GRAND_DAUGHTER = 'GRAND_DAUGHTER',
+    UNCLE = 'UNCLE',
+    AUNT = 'AUNT',
+    OTHER = 'OTHER',
+}
+
+export enum NotificationTokenProvider {
+    EXPO = 'EXPO',
+    FCM = 'FCM',
+}
+
 export enum PaymentStatus {
     PENDING = 'PENDING',
     DELIVERED = 'DELIVERED',
@@ -15,6 +50,22 @@ export enum PaymentStatus {
 
 export enum PaymentMode {
     UPI = 'UPI',
+}
+
+export enum AccountType {
+    USER = "USER",
+    ADMIN = "ADMIN",
+}
+
+export enum AuthProvider {
+    GOOGLE = "GOOGLE",
+    EMAIL = "EMAIL",
+}
+
+export enum PairedStatus {
+    PENDING = "PENDING",
+    PAIRED = "PAIRED",
+    UNPAIRED = "UNPAIRED",
 }
 
 export interface RegisterDeviceBody {

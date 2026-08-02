@@ -1,4 +1,4 @@
-import { Pairing, IPairing } from '../models/pairing.model';
+import { Pairing, IPairing } from '../models/deprecated/pairing.model';
 
 const PAIRING_TTL_MS = 5 * 60 * 1000;
 
