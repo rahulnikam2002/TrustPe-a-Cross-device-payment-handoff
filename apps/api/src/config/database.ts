@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import dns from 'dns';
+import { logger } from './logger';
 
 // Node.js v24 SRV lookups via TCP can fail on some DNS servers.
 // Google's DNS (8.8.8.8) reliably handles TCP SRV queries required by mongodb+srv.
@@ -12,5 +13,11 @@ export const connectDB = async (): Promise<void> => {
     }
 
     await mongoose.connect(uri, { family: 4 });
-    console.log('[DB] MongoDB connected');
+
+    if (mongoose.connection.readyState === 1) {
+        logger.info('Connected to MongoDB');
+    }
+    else {
+        throw new Error('Failed to connect to MongoDB');
+    }
 };

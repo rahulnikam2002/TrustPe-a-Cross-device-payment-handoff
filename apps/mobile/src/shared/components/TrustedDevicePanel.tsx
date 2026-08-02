@@ -43,7 +43,7 @@ export const TrustedDevicePanel = ({ data }: { data: TrustedDevice[] }) => {
 
   return (
     <View>
-      <Card style={conatinerStyleSingleObj}>
+      <Card style={conatinerStyleSingleObj} elevation="none">
         <View style={styles.cardContent}>
           <View
             style={[

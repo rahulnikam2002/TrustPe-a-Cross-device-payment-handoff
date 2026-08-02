@@ -1,19 +1,39 @@
-import dotenv from 'dotenv';
-dotenv.config();
-
-import app from './app';
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import cookieParser from "cookie-parser"
+import { logger } from './config/logger';
 import { connectDB } from './config/database';
+import v1Routes from './routes/v1.routes';
 
-const PORT = process.env.PORT || 3000;
+const app = express();
 
-const start = async (): Promise<void> => {
-    await connectDB();
-    app.listen(PORT, () => {
-        console.log(`[SERVER] Running on port ${PORT}`);
-    });
-};
+app.use(cors());
+app.use(helmet());
+app.use(express.json());
+app.use(cookieParser());
 
-start().catch((err) => {
-    console.error('[SERVER] Failed to start:', err.message);
-    process.exit(1);
+app.get("/", (req, res) => {
+    res.status(200).json({ message: "Welcome to the API" });
 });
+
+app.use("/v1", v1Routes)
+
+
+const startServer = async (): Promise<void> => {
+    // Connect to the database
+    try {
+        await connectDB();
+
+        app.listen(process.env.PORT || 3000, () => {
+            logger.info(`Server is running on port ${process.env.PORT || 3000}`)
+        })
+    }
+    catch (error) {
+        logger.error({ err: error }, 'Failed to connect to the database');
+        process.exit(1);
+    }
+}
+
+startServer()
