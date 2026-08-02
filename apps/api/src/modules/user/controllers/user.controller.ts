@@ -4,6 +4,7 @@ import { IUserService } from "../services";
 import { NextFunction, Request, Response } from "express";
 import { ResponseHandler } from "../../../responses/responseHandler";
 import { logger } from "../../../config/logger";
+import { sign, SignOptions } from "jsonwebtoken";
 
 export class UserController {
     constructor(
@@ -16,6 +17,7 @@ export class UserController {
             const user = await this.userService.createUser(req.body)
 
             logger.info("User registered successfully", user);
+
             ResponseHandler.success(res, 201, user, SUCCESS_MESSAGES.USER_CREATED)
         }
         catch (error) {

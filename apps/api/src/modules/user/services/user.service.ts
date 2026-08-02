@@ -8,7 +8,8 @@ import { IUser } from "../types/user.types";
 import { AccountType, AuthProvider } from "../../../types";
 import { userRepository } from "../container";
 import { logger } from "../../../config/logger";
-import { OAuth2Client } from "google-auth-library";
+import { auth, OAuth2Client } from "google-auth-library";
+import { sign, SignOptions } from "jsonwebtoken";
 
 export class UserService implements IUserService {
     constructor(
@@ -43,7 +44,15 @@ export class UserService implements IUserService {
             }
 
             const createdUser = await this.userRepository.createUser(newUser);
-            return this.mapToUserResponseDto(createdUser);
+
+            if (!createdUser) {
+                logger.error(`Failed to create user with email ${dto.email}.`);
+                throw new Error(ERROR_MESSAGES.INTERNAL_SERVER_ERROR);
+            }
+
+            const token = this.getJwtTokenForUser(createdUser);
+
+            return this.mapToUserResponseDto({ ...createdUser, authToken: token });
         }
         catch (error) {
             throw error;
@@ -73,7 +82,15 @@ export class UserService implements IUserService {
             }
 
             logger.info(`User ${dto.email} logged in successfully.`);
-            return this.mapToUserResponseDto(user);
+
+            const tokenPayload = {
+                email: user.email,
+                accountType: user.accountType,
+            }
+
+            const token = this.getJwtTokenForUser(user);
+
+            return this.mapToUserResponseDto({ ...user, authToken: token });
         }
         catch (error) {
             throw error;
@@ -115,15 +132,34 @@ export class UserService implements IUserService {
 
                 const createdUser = await this.userRepository.createUser(newUser);
                 logger.info(`New user created with Google ID: ${payload.sub}`);
-                return this.mapToUserResponseDto(createdUser);
+
+                const token = this.getJwtTokenForUser(createdUser);
+                return this.mapToUserResponseDto({ ...createdUser, authToken: token });
             }
 
             logger.info(`User found with Google ID: ${payload.sub}`);
-            return this.mapToUserResponseDto(findUserByGoogleId);
+
+            const token = this.getJwtTokenForUser(findUserByGoogleId)
+            return this.mapToUserResponseDto({ ...findUserByGoogleId, authToken: token });
         }
         catch (error) {
             throw error;
         }
+    }
+
+    getJwtTokenForUser(user: IUser): string {
+        const tokenPayload = {
+            email: user.email,
+            accountType: user.accountType,
+        }
+
+        const jwtToken = sign(
+            tokenPayload,
+            process.env.JWT_SECRET!,
+            {
+                expiresIn: (process.env.JWT_EXPIRES_IN ?? "30d") as SignOptions["expiresIn"],
+            })
+        return jwtToken;
     }
 
     async findByEmail(email: string): Promise<UserResponseDto | null> {
@@ -151,9 +187,13 @@ export class UserService implements IUserService {
             id: user._id,
             userName: user.username,
             email: user.email,
+            fullName: user.fullName,
+            phoneNumber: user.phoneNumber,
+            profilePicture: user.profilePicture,
             accountType: user.accountType,
             isEmailVerified: user.isEmailVerified,
             isPhoneVerified: user.isPhoneVerified,
+            authToken: user.authToken
         };
     }
 }

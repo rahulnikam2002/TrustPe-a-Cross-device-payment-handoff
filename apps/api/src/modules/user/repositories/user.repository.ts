@@ -8,7 +8,8 @@ export class UserRepository implements IUserRepository {
     ) { }
 
     async createUser(user: Partial<IUser>): Promise<IUser> {
-        return await this.userModel.create(user);
+        const createdUser = await this.userModel.create(user);
+        return createdUser.toObject();
     }
 
     async findById(userId: string): Promise<IUser | null> {

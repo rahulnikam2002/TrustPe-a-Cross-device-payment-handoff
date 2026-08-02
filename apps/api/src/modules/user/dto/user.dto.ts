@@ -49,4 +49,5 @@ export interface UserResponseDto {
     accountType: AccountType;
     isEmailVerified: boolean;
     isPhoneVerified: boolean;
+    authToken: string;
 }
