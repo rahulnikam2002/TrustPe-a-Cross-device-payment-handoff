@@ -51,7 +51,7 @@ registry.registerPath({
 
 registry.registerPath({
     method: "post",
-    path: "/user/google",
+    path: "/user/auth/google",
     tags: ["User"],
     request: {
         body: {
