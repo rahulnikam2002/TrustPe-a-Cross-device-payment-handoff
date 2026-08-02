@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, StyleSheet, View, ViewStyle } from "react-native";
+import { Platform, Pressable, StyleSheet, View, ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { colors, radius, shadows, spacing } from "../../theme";
 
@@ -18,9 +18,15 @@ export function Card({ children, style, onPress, padded = true, elevation = "sm"
   const animatedStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
   const cardStyle = [styles.base, padded && styles.padded, elevation !== "none" && shadows[elevation], style];
+  // Android draws the elevation shadow as a solid rectangle that shows through translucent backgrounds without this
+  const needsOffscreenAlphaCompositing = Platform.OS === "android" && elevation !== "none";
 
   if (!onPress) {
-    return <View style={cardStyle}>{children}</View>;
+    return (
+      <View style={cardStyle} needsOffscreenAlphaCompositing={needsOffscreenAlphaCompositing}>
+        {children}
+      </View>
+    );
   }
 
   return (
@@ -33,6 +39,7 @@ export function Card({ children, style, onPress, padded = true, elevation = "sm"
         scale.value = withTiming(1, { duration: 150 });
       }}
       style={[cardStyle, animatedStyle]}
+      needsOffscreenAlphaCompositing={needsOffscreenAlphaCompositing}
     >
       {children}
     </AnimatedPressable>

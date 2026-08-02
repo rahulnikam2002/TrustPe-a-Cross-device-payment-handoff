@@ -75,34 +75,34 @@ jobs:
         working-directory: apps/mobile
         run: eas build --platform android --profile production --non-interactive
 
-  ios:
-    name: iOS Production Build
-    needs: release
-    runs-on: ubuntu-latest
+  # ios:
+  #   name: iOS Production Build
+  #   needs: release
+  #   runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v5
+  #   steps:
+  #     - name: Checkout Repository
+  #       uses: actions/checkout@v5
 
-      - name: Setup PNPM
-        uses: pnpm/action-setup@v4
+  #     - name: Setup PNPM
+  #       uses: pnpm/action-setup@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
+  #     - name: Setup Node
+  #       uses: actions/setup-node@v5
+  #       with:
+  #         node-version: 22
+  #         cache: pnpm
+  #         cache-dependency-path: pnpm-lock.yaml
 
-      - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+  #     - name: Install Dependencies
+  #       run: pnpm install --frozen-lockfile
 
-      - name: Setup Expo
-        uses: expo/expo-github-action@v8
-        with:
-          eas-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
+  #     - name: Setup Expo
+  #       uses: expo/expo-github-action@v8
+  #       with:
+  #         eas-version: latest
+  #         token: ${{ secrets.EXPO_TOKEN }}
 
-      - name: Build iOS
-        working-directory: apps/mobile
-        run: eas build --platform ios --profile production --non-interactive
+  #     - name: Build iOS
+  #       working-directory: apps/mobile
+  #       run: eas build --platform ios --profile production --non-interactive
