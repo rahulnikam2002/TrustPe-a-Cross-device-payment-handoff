@@ -1,7 +1,7 @@
 import { pairingRepository } from '../repositories/pairing.repository';
 import { deviceRepository } from '../repositories/device.repository';
 import { DeviceType } from '../types';
-import { IPairing } from '../models/pairing.model';
+import { IPairing } from '../models/deprecated/pairing.model';
 
 const httpError = (message: string, statusCode: number): Error & { statusCode: number } => {
     const err = new Error(message) as Error & { statusCode: number };
