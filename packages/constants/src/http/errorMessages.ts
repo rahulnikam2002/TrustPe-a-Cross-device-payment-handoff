@@ -1,0 +1,15 @@
+export const ERROR_MESSAGES = {
+    INTERNAL_SERVER_ERROR: "Internal server error.",
+    VALIDATION_FAILED: "Validation failed.",
+    UNAUTHORIZED: "Unauthorized.",
+    FORBIDDEN: "Forbidden.",
+    NOT_FOUND: "Resource not found.",
+    USER_NOT_FOUND: "User not found.",
+    USER_ALREADY_EXISTS: "User already exists.",
+    EMAIL_ALREADY_EXISTS: "Email already exists.",
+    INVALID_EMAIL: "Email is invalid.",
+    INVALID_PASSWORD: "Email or password is invalid.",
+    BAD_REQUEST: "Bad request.",
+    CONFLICT: "Conflict.",
+    USERNAME_ALREADY_EXISTS: "Username already exists.",
+} as const;
