@@ -1,4 +1,4 @@
-import { Device, IDevice } from '../models/device.model';
+import { Device, IDevice } from '../modules/device/models/device.model';
 import { DeviceType } from '../types';
 
 export const deviceRepository = {
