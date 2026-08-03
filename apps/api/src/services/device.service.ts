@@ -1,6 +1,6 @@
 import { deviceRepository } from '../repositories/device.repository';
 import { DeviceType } from '../types';
-import { IDevice } from '../models/device.model';
+import { IDevice } from '../modules/device/models/device.model';
 
 const httpError = (message: string, statusCode: number): Error & { statusCode: number } => {
     const err = new Error(message) as Error & { statusCode: number };
