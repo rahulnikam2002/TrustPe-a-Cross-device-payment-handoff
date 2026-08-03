@@ -1,19 +1,6 @@
 import mongoose, { Schema } from "mongoose";
-import { DevicePlatform, DeviceStatus, DeviceType } from "../types";
+import { DevicePlatform, DeviceStatus, DeviceType, IDevice } from "../types/user.types";
 
-export interface IDevice {
-    userId: string;
-    deviceId: string;
-    deviceType: DeviceType;
-    deviceName: string;
-    platform: DevicePlatform;
-    isOnline: boolean;
-    lastActiveAt: Date;
-    pairedDeviceId: string | null;
-    status: DeviceStatus;
-    createdAt: Date;
-    updatedAt: Date;
-}
 
 const DeviceSchema = new Schema<IDevice>(
     {
@@ -36,6 +23,10 @@ const DeviceSchema = new Schema<IDevice>(
         deviceName: {
             type: String,
             default: 'Unnamed Device',
+        },
+        pushToken: {
+            type: String,
+            default: null,
         },
         platform: {
             type: String,

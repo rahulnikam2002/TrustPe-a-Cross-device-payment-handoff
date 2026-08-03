@@ -1,86 +1,101 @@
-import React, { useEffect } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, {
-    runOnJS,
-    useAnimatedStyle,
-    useSharedValue,
-    withTiming,
-} from 'react-native-reanimated';
-import { colors, radius, spacing, typography } from '../../theme';
+import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from "react";
+import { StyleSheet, Text } from "react-native";
+import {
+  BottomSheetBackdrop,
+  BottomSheetBackdropProps,
+  BottomSheetModal as GorhomBottomSheetModal,
+  BottomSheetScrollView,
+} from "@gorhom/bottom-sheet";
+import type { KEYBOARD_BEHAVIOR } from "@gorhom/bottom-sheet";
+
+import { colors, spacing, typography } from "../../theme";
+
+export interface BottomSheetHandle {
+  present: () => void;
+  dismiss: () => void;
+  expand: () => void;
+  snapToIndex: (index: number) => void;
+}
 
 interface BottomSheetProps {
-    visible: boolean;
-    onClose: () => void;
-    title?: string;
-    children: React.ReactNode;
+  snapPoints?: (string | number)[];
+  index?: number;
+  title?: string;
+  children: React.ReactNode;
+  enablePanDownToClose?: boolean;
+  keyboardBehavior?: keyof typeof KEYBOARD_BEHAVIOR;
+  onDismiss?: () => void;
 }
 
-export function BottomSheet({ visible, onClose, title, children }: BottomSheetProps) {
-    const translateY = useSharedValue(400);
-    const backdropOpacity = useSharedValue(0);
-    const [mounted, setMounted] = React.useState(visible);
+export const BottomSheet = forwardRef<BottomSheetHandle, BottomSheetProps>(
+  (
+    {
+      snapPoints,
+      index = 0,
+      title,
+      children,
+      enablePanDownToClose = true,
+      keyboardBehavior = "interactive",
+      onDismiss,
+    },
+    ref,
+  ) => {
+    const modalRef = useRef<GorhomBottomSheetModal>(null);
+    const points = useMemo(() => snapPoints ?? ["50%"], [snapPoints]);
 
-    useEffect(() => {
-        if (visible) {
-            setMounted(true);
-            translateY.value = withTiming(0, { duration: 260 });
-            backdropOpacity.value = withTiming(1, { duration: 220 });
-        } else if (mounted) {
-            backdropOpacity.value = withTiming(0, { duration: 200 });
-            translateY.value = withTiming(400, { duration: 240 }, (finished) => {
-                if (finished) {
-                    runOnJS(setMounted)(false);
-                }
-            });
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [visible]);
+    useImperativeHandle(ref, () => ({
+      present: () => modalRef.current?.present(),
+      dismiss: () => modalRef.current?.dismiss(),
+      expand: () => modalRef.current?.expand(),
+      snapToIndex: (snapIndex: number) => modalRef.current?.snapToIndex(snapIndex),
+    }));
 
-    const sheetStyle = useAnimatedStyle(() => ({ transform: [{ translateY: translateY.value }] }));
-    const backdropStyle = useAnimatedStyle(() => ({ opacity: backdropOpacity.value }));
-
-    if (!mounted) return null;
+    const renderBackdrop = useCallback(
+      (props: BottomSheetBackdropProps) => (
+        <BottomSheetBackdrop {...props} disappearsOnIndex={-1} appearsOnIndex={0} pressBehavior="close" />
+      ),
+      [],
+    );
 
     return (
-        <Modal transparent visible={mounted} animationType="none" onRequestClose={onClose}>
-            <Animated.View style={[styles.backdrop, backdropStyle]}>
-                <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
-            </Animated.View>
-            <Animated.View style={[styles.sheet, sheetStyle]}>
-                <View style={styles.handle} />
-                {title ? <Text style={[typography.title3, styles.title]}>{title}</Text> : null}
-                {children}
-            </Animated.View>
-        </Modal>
+      <GorhomBottomSheetModal
+        ref={modalRef}
+        index={index}
+        snapPoints={points}
+        enableDynamicSizing={false}
+        enablePanDownToClose={enablePanDownToClose}
+        backdropComponent={renderBackdrop}
+        keyboardBehavior={keyboardBehavior}
+        keyboardBlurBehavior="restore"
+        android_keyboardInputMode="adjustResize"
+        onDismiss={onDismiss}
+        backgroundStyle={{ backgroundColor: colors.card }}
+        handleIndicatorStyle={{ backgroundColor: colors.border }}
+      >
+        <BottomSheetScrollView
+          style={styles.content}
+          contentContainerStyle={styles.contentContainer}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          {title ? <Text style={[typography.title3, styles.title]}>{title}</Text> : null}
+          {children}
+        </BottomSheetScrollView>
+      </GorhomBottomSheetModal>
     );
-}
+  },
+);
+
+BottomSheet.displayName = "BottomSheet";
 
 const styles = StyleSheet.create({
-    backdrop: {
-        ...StyleSheet.absoluteFillObject,
-        backgroundColor: colors.overlay,
-    },
-    sheet: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: colors.card,
-        borderTopLeftRadius: radius.xl,
-        borderTopRightRadius: radius.xl,
-        paddingHorizontal: spacing.lg,
-        paddingTop: spacing.sm,
-        paddingBottom: spacing.xxl,
-    },
-    handle: {
-        width: 40,
-        height: 4,
-        borderRadius: radius.full,
-        backgroundColor: colors.border,
-        alignSelf: 'center',
-        marginBottom: spacing.md,
-    },
-    title: {
-        marginBottom: spacing.md,
-    },
+  content: {
+    flex: 1,
+  },
+  contentContainer: {
+    padding: spacing.xxl,
+  },
+  title: {
+    marginBottom: spacing.md,
+  },
 });

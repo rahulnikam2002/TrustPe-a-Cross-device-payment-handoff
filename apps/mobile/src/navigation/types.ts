@@ -1,5 +1,10 @@
 import { NotificationPayload, UpiPaymentData } from '../types';
 
+export type AuthStackParamList = {
+    Login: undefined;
+};
+
+// Screens rendered once the user is authenticated.
 export type RootStackParamList = {
     Splash: undefined;
     Setup: undefined;
@@ -12,7 +17,6 @@ export type RootStackParamList = {
     JoinDevice: undefined;
     Profile: undefined;
     About: undefined;
-    Login: undefined;
 };
 
 export type MainTabParamList = {

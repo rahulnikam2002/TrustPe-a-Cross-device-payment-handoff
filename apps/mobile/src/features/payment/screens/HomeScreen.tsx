@@ -6,7 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 import { colors, radius, shadows, spacing, typography } from "../../../theme";
-import { BottomSheet, Button, Card, SectionHeader } from "../../../shared/components";
+import { Button, Card, SectionHeader } from "../../../shared/components";
 import { useDeviceStore } from "../../../shared/store/deviceStore";
 import { useMyDevices } from "../../devices/hooks/useDevices";
 import { DeviceType, PaymentStatus } from "../../../types";

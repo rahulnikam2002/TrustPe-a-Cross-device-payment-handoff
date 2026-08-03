@@ -1,6 +1,68 @@
-export class DeviceService {
+import { IDeviceService } from "./deive.service.interface";
+import { logger } from "../../../config/logger";
+import { IDeviceRepository } from "../repositories";
+import { RegisterDeviceRequestDto, RegisterDeviceResponseDto } from "../dto";
+import { DeviceStatus, DeviceType } from "../types/user.types";
 
-    async generatePairingCode(deviceId: string): Promise<string> {
+export class DeviceService implements IDeviceService {
+    constructor(
+        private readonly deviceRepository: IDeviceRepository,
+    ) { }
 
+    async registerDevice(dto: RegisterDeviceRequestDto): Promise<RegisterDeviceResponseDto> {
+        try {
+            const isDeviceRegistered = await this.deviceRepository.findDeviceById(dto.deviceId);
+            logger.info(`Checking if device with ID ${dto.deviceId} is already registered: ${isDeviceRegistered ? 'Yes' : 'No'}`);
+
+            if (isDeviceRegistered) {
+                logger.info(`Device with ID ${dto.deviceId} is already registered. Updating device information.`);
+                const updatedDevice = await this.deviceRepository.updateDevice(dto.deviceId, {
+                    deviceName: dto.deviceName,
+                    createdAt: isDeviceRegistered.createdAt,
+                    updatedAt: new Date(),
+                    userId: isDeviceRegistered.userId,
+                    platform: dto.platform,
+                    deviceId: dto.deviceId,
+                    deviceType: isDeviceRegistered.deviceType,
+                    pushToken: dto.pushToken ?? isDeviceRegistered.pushToken,
+                    isOnline: isDeviceRegistered.isOnline,
+                    lastActiveAt: isDeviceRegistered.lastActiveAt,
+                    pairedDeviceId: isDeviceRegistered.pairedDeviceId,
+                    status: isDeviceRegistered.status,
+                });
+
+                logger.info(`Device with ID ${dto.deviceId} updated successfully.`);
+                return this.mapToUserResponseDto(updatedDevice);
+            }
+
+            logger.info(`Device with ID ${dto.deviceId} is not registered. Registering new device.`);
+            const newDevice = await this.deviceRepository.registerDevice({
+                ...dto,
+                userId: dto.userId,
+                deviceType: DeviceType.PRIMARY,
+                isOnline: true,
+                lastActiveAt: new Date(),
+                pairedDeviceId: null,
+                status: DeviceStatus.ACTIVE,
+            } as any);
+
+            logger.info(`Device with ID ${dto.deviceId} registered successfully.`);
+            return this.mapToUserResponseDto(newDevice);
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+
+
+    private mapToUserResponseDto(device: any): RegisterDeviceResponseDto {
+        return {
+            id: device._id.toString(),
+            deviceId: device.deviceId,
+            deviceName: device.deviceName,
+            platform: device.platform,
+            pushToken: device.pushToken,
+            accountType: device.accountType,
+        };
     }
 }

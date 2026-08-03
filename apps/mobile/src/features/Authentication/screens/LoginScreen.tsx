@@ -1,23 +1,80 @@
-import React from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from "react-native";
+import React, { useCallback, useRef, useState } from "react";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
 import { colors, spacing, typography } from "../../../theme";
-import { Button, Card } from "../../../shared/components";
+import { Button, Card, BottomSheet, BottomSheetHandle, Input } from "../../../shared/components";
 import { Spacer } from "../../../shared/components/Spacer";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { RootStackParamList } from "../../../navigation/types";
-import { useNavigation } from "@react-navigation/native";
-
-type Nav = NativeStackNavigationProp<RootStackParamList>;
+import { useAuthentication } from "../hooks/useLogin";
+import { useSignupAuth } from "../hooks/useRegistration";
+// import { GoogleAuthService } from "../../../shared/services/google/google.service";
 
 export const LoginScreen = () => {
-  const navigation = useNavigation<Nav>();
+  // API CALLS
+  const { mutate, isPending } = useAuthentication();
+  const { mutate: signUpUser, isPending: registrationLoading } = useSignupAuth();
+
+  // STATES
   const insets = useSafeAreaInsets();
+  const emailSheetRef = useRef<BottomSheetHandle>(null);
+  const [currentTab, setCurrentTab] = React.useState<"login" | "register">("login");
+  const [userDetails, setUserDetails] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
+
+  const handleOpenEmailSheet = useCallback(() => {
+    emailSheetRef.current?.present();
+  }, []);
+
+  const handleInputFocus = useCallback(() => {
+    emailSheetRef.current?.snapToIndex(1);
+  }, []);
+
+  const handleInputBlur = useCallback(() => {
+    emailSheetRef.current?.snapToIndex(0);
+  }, []);
+
+  const handleInputChange = (field: string, value: string) => {
+    setUserDetails((prevDetails) => ({
+      ...prevDetails,
+      [field]: value,
+    }));
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      // const user = await GoogleAuthService.signIn();
+
+      console.log("user");
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleEmailAuth = () => {
+    if (currentTab === "login") {
+      mutate({
+        email: userDetails.email,
+        password: userDetails.password,
+      });
+    } else {
+      signUpUser({
+        userName: userDetails.username,
+        email: userDetails.email,
+        password: userDetails.password,
+      });
+    }
+  };
+
+  const toggleTab = () => {
+    setCurrentTab((prevTab) => (prevTab === "login" ? "register" : "login"));
+  };
 
   return (
-    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <View style={styles.container}>
       {/* Top Banner - 40% */}
       <View
         style={[
@@ -60,7 +117,7 @@ export const LoginScreen = () => {
 
           <Button
             title="Continue with Google"
-            onPress={() => navigation.navigate("Main")}
+            onPress={() => handleGoogleLogin()}
             fullWidth
             size="md"
             variant="primary"
@@ -83,7 +140,10 @@ export const LoginScreen = () => {
           <View style={styles.btnGrp}>
             <Button
               title="Continue with Email"
-              onPress={() => {}}
+              onPress={() => {
+                setCurrentTab("login");
+                handleOpenEmailSheet();
+              }}
               size="md"
               variant="secondary"
               icon="mail-outline"
@@ -92,15 +152,115 @@ export const LoginScreen = () => {
             />
           </View>
 
-          <Spacer size={10} />
+          <Spacer size={30} />
 
           <View>
             <Text style={{ ...typography.caption, textAlign: "center" }}>By continuing, you agree to our</Text>
-            <Text style={{ ...typography.caption, textAlign: "center" }}>Terms of Service and Privacy Policy</Text>
+            <View style={styles.textGrp}>
+              <TouchableOpacity>
+                <Text style={{ ...typography.caption, color: colors.primary }}>Terms of Service</Text>
+              </TouchableOpacity>
+              <Text style={{ ...typography.caption }}> and </Text>
+              <TouchableOpacity>
+                <Text style={{ ...typography.caption, color: colors.primary }}>Privacy Policy</Text>
+              </TouchableOpacity>
+            </View>
           </View>
+
+          <Spacer size={20} />
+          <View style={styles.horizontalLine}></View>
+          <Spacer size={20} />
+          <TouchableOpacity
+            onPress={() => {
+              setCurrentTab("register");
+              handleOpenEmailSheet();
+            }}
+          >
+            <Text style={{ ...typography.caption, textAlign: "center", color: colors.primary }}>
+              New to TrustPe? Create an account
+            </Text>
+          </TouchableOpacity>
         </ScrollView>
+
+        <BottomSheet ref={emailSheetRef} snapPoints={["65%", "85%"]}>
+          <Text style={styles.title}>Continue with Email</Text>
+          <Text style={styles.pageDesc}>Login to continue with your TrustPe account.</Text>
+
+          <Spacer size={20} />
+
+          <Card style={styles.secureContainer} elevation={"sm"}>
+            <View style={styles.iconContainer}>
+              <Ionicons name="lock-closed-sharp" size={22} color={colors.banking} />
+            </View>
+
+            <View style={{ flex: 1 }}>
+              <Text style={styles.secureText}>Secure. Private. Encrypted.</Text>
+
+              <Text style={styles.secureTextDesc}>Your password and data are protected with strongest encryption.</Text>
+            </View>
+          </Card>
+
+          <Spacer size={20} />
+
+          {currentTab === "register" && (
+            <Input
+              placeholder="username"
+              icon="person-outline"
+              onFocus={handleInputFocus}
+              onBlur={handleInputBlur}
+              onChangeText={(value) => handleInputChange("username", value)}
+              value={userDetails.username}
+            />
+          )}
+          <Spacer size={8} />
+
+          <Input
+            placeholder="rahul.nikam@trustpe.com"
+            icon="mail-outline"
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
+            onChangeText={(value) => handleInputChange("email", value)}
+            value={userDetails.email}
+          />
+          <Spacer size={8} />
+          <Input
+            placeholder="Password"
+            secureTextEntry
+            icon="mail-outline"
+            onFocus={handleInputFocus}
+            onBlur={handleInputBlur}
+            onChangeText={(value) => handleInputChange("password", value)}
+            value={userDetails.password}
+          />
+
+          <TouchableOpacity onPress={() => {}}>
+            <Text style={{ ...typography.caption, textAlign: "right", marginTop: spacing.xs, color: colors.primary }}>
+              Forgot Password?
+            </Text>
+          </TouchableOpacity>
+
+          <Spacer size={20} />
+
+          <Button
+            title="Continue"
+            onPress={() => handleEmailAuth()}
+            fullWidth
+            size="md"
+            variant="primary"
+            icon="arrow-forward"
+            iconPosition="extreme-right"
+            loading={isPending || registrationLoading}
+          />
+
+          <Spacer size={20} />
+          <TouchableOpacity onPress={() => toggleTab()}>
+            <Text style={{ ...typography.caption, textAlign: "center", marginTop: spacing.xs, color: colors.primary }}>
+              {currentTab === "login" ? "Don't have an account? Register" : "Already have an account? Login"}
+            </Text>
+          </TouchableOpacity>
+        </BottomSheet>
       </View>
-    </KeyboardAvoidingView>
+    </View>
   );
 };
 
@@ -181,4 +341,5 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: spacing.xxs,
   },
+  textGrp: { flexDirection: "row", justifyContent: "center", alignItems: "center" },
 });

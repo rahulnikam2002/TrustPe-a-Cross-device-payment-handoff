@@ -1,23 +1,6 @@
-import mongoose, { Document, Schema } from "mongoose";
-import { AccountType, AuthProvider } from "../types";
-
-
-export interface IUser {
-    username: string;
-    email: string;
-    passwordHash: string | null;
-    googleId: string;
-    authProvider: AuthProvider;
-    phoneNumber: string | null;
-    fullName: string | null;
-    profilePicture: string | null;
-    accountType: AccountType;
-    isActive: boolean;
-    isEmailVerified: boolean;
-    isPhoneVerified: boolean;
-    createdAt: Date;
-    updatedAt: Date;
-}
+import mongoose, { Schema } from "mongoose";
+import { AccountType, AuthProvider } from "../../../types";
+import { IUser } from "../types/user.types";
 
 const UserSchema = new Schema<IUser>({
     username: {

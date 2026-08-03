@@ -1,35 +1,60 @@
-import { Request, Response, NextFunction } from 'express';
-import { ApiResponse } from '../types';
+import mongoose from "mongoose";
+import { Request, Response, NextFunction } from "express";
+import { ZodError } from "zod";
+
+import { AppError } from "../errors";
+import { HTTP_STATUS, ERROR_MESSAGES } from "@trustpe/constants";
 
 export const errorHandler = (
-    err: Error & { statusCode?: number },
-    _req: Request,
+    error: unknown,
+    req: Request,
     res: Response,
-    _next: NextFunction
-): void => {
-    console.error('[ERROR]', err.message);
-    const status = err.statusCode ?? 500;
-    const response: ApiResponse = { success: false, message: err.message || 'Internal server error' };
-    res.status(status).json(response);
-};
-
-export const asyncHandler = <
-    P = object,
-    ResBody = unknown,
-    ReqBody = unknown,
-    ReqQuery = object
->(
-    fn: (
-        req: Request<P, ResBody, ReqBody, ReqQuery>,
-        res: Response,
-        next: NextFunction
-    ) => Promise<void>
+    next: NextFunction
 ) => {
-    return (
-        req: Request<P, ResBody, ReqBody, ReqQuery>,
-        res: Response,
-        next: NextFunction
-    ): void => {
-        fn(req, res, next).catch(next);
-    };
+
+    /**
+     * Custom application errors
+     */
+    if (error instanceof AppError) {
+        return res.status(error.statusCode).json({
+            success: false,
+            message: error.message,
+        });
+    }
+
+    /**
+     * Zod validation
+     */
+    if (error instanceof ZodError) {
+        return res.status(HTTP_STATUS.BAD_REQUEST).json({
+            success: false,
+            message: ERROR_MESSAGES.VALIDATION_FAILED,
+            errors: error.issues,
+        });
+    }
+
+    /**
+     * Mongo duplicate key
+     */
+    if (
+        error instanceof mongoose.mongo.MongoServerError &&
+        error.code === 11000
+    ) {
+        const field = Object.keys(error.keyPattern)[0];
+
+        return res.status(HTTP_STATUS.CONFLICT).json({
+            success: false,
+            message: `${field} already exists.`,
+        });
+    }
+
+    /**
+     * Unknown error
+     */
+    console.error(error);
+
+    return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
+        success: false,
+        message: ERROR_MESSAGES.INTERNAL_SERVER_ERROR,
+    });
 };
