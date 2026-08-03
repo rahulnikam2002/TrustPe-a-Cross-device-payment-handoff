@@ -6,5 +6,5 @@ export const STORAGE_KEYS = {
 } as const;
 
 // Replace with your machine's local IP when testing on a real device
-export const API_BASE_URL = 'http://192.168.1.7:3000';
+export const API_BASE_URL = 'http://192.168.1.7:3000/v1';
 

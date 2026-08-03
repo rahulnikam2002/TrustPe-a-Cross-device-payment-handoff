@@ -1,25 +1,15 @@
-import React from "react";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import React, { useEffect, useState } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 
 import { colors } from "../theme";
-import { useDeviceStore } from "../shared/store/deviceStore";
+import { useAppReady } from "../shared/hooks/useAppReady";
+import { useAuthStore } from "../shared/store/authStore";
 import { SplashScreen } from "../features/onboarding/screens/SplashScreen";
-import { DeviceSetupScreen } from "../features/onboarding/screens/DeviceSetupScreen";
-import { QRScannerScreen } from "../features/payment/screens/QRScannerScreen";
-import { AmountScreen } from "../features/payment/screens/AmountScreen";
-import { ApprovalScreen } from "../features/payment/screens/ApprovalScreen";
-import { PaymentDetailsScreen } from "../features/history/screens/PaymentDetailsScreen";
-import { PairDeviceScreen } from "../features/devices/screens/PairDeviceScreen";
-import { JoinDeviceScreen } from "../features/devices/screens/JoinDeviceScreen";
-import { ProfileScreen } from "../features/settings/screens/ProfileScreen";
-import { AboutScreen } from "../features/settings/screens/AboutScreen";
-import { MainTabs } from "./MainTabs";
+import { AuthNavigator } from "./AuthNavigator";
+import { AppNavigator } from "./AppNavigator";
 import { navigationRef } from "./navigationRef";
-import { RootStackParamList } from "./types";
-import { LoginScreen } from "../features/Authentication/screens/LoginScreen";
 
-const Stack = createNativeStackNavigator<RootStackParamList>();
+const MIN_SPLASH_DURATION_MS = 2000;
 
 const navTheme = {
   dark: false,
@@ -60,49 +50,22 @@ const linking = {
 };
 
 export function RootNavigator() {
-  const isHydrated = useDeviceStore((state) => state.isHydrated);
-  const deviceId = useDeviceStore((state) => state.deviceId);
+  const isAppReady = useAppReady();
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const [isMinDurationElapsed, setIsMinDurationElapsed] = useState(false);
 
-  if (!isHydrated) {
+  useEffect(() => {
+    const timer = setTimeout(() => setIsMinDurationElapsed(true), MIN_SPLASH_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!isAppReady || !isMinDurationElapsed) {
     return <SplashScreen />;
   }
 
   return (
     <NavigationContainer ref={navigationRef} theme={navTheme} linking={linking}>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        {!deviceId ? (
-          <Stack.Screen name="Setup" component={DeviceSetupScreen} />
-        ) : (
-          <>
-            <Stack.Screen name="Login" component={LoginScreen} />
-            <Stack.Screen name="Main" component={MainTabs} />
-            <Stack.Screen name="Scanner" component={QRScannerScreen} />
-            <Stack.Screen name="Amount" component={AmountScreen} />
-            <Stack.Screen
-              name="Approval"
-              component={ApprovalScreen}
-              options={{ presentation: "modal", gestureEnabled: false }}
-            />
-            <Stack.Screen
-              name="PaymentDetails"
-              component={PaymentDetailsScreen}
-              options={{ headerShown: true, title: "Payment Details" }}
-            />
-            <Stack.Screen
-              name="PairDevice"
-              component={PairDeviceScreen}
-              options={{ headerShown: true, title: "Pair Device" }}
-            />
-            <Stack.Screen
-              name="JoinDevice"
-              component={JoinDeviceScreen}
-              options={{ headerShown: true, title: "Join Device" }}
-            />
-            <Stack.Screen name="Profile" component={ProfileScreen} options={{ headerShown: true, title: "Profile" }} />
-            <Stack.Screen name="About" component={AboutScreen} options={{ headerShown: true, title: "About" }} />
-          </>
-        )}
-      </Stack.Navigator>
+      {isAuthenticated ? <AppNavigator /> : <AuthNavigator />}
     </NavigationContainer>
   );
 }

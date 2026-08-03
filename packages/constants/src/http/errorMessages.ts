@@ -12,4 +12,5 @@ export const ERROR_MESSAGES = {
     BAD_REQUEST: "Bad request.",
     CONFLICT: "Conflict.",
     USERNAME_ALREADY_EXISTS: "Username already exists.",
+    INVALID_GOOGLE_TOKEN: "Invalid Google token.",
 } as const;

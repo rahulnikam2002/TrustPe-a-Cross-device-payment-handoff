@@ -11,6 +11,7 @@ const base = (
 ): TextStyle => ({ fontSize, fontWeight, lineHeight, color, letterSpacing: -0.2 });
 
 export const typography = {
+    logoTitle: base(48, '700', 56),
     largeTitle: base(32, '700', 40),
     title1: base(26, '700', 34),
     title2: base(22, '700', 28),

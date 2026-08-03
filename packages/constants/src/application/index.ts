@@ -1,1 +1,1 @@
-export * from "./applicationConfig"
+export * from "./applicationConfig.ts"
