@@ -1,37 +1,3 @@
-export enum DeviceType {
-    PRIMARY = 'PRIMARY',
-    PAYMENT = 'PAYMENT',
-}
-
-export enum DevicePlatform {
-    ANDROID = 'ANDROID',
-    IOS = 'IOS',
-}
-
-export enum DeviceStatus {
-    ACTIVE = 'active',
-    INACTIVE = 'inactive',
-}
-
-export enum DevicePairRelationship {
-    SLEF = 'SELF',
-    FATHER = 'FATHER',
-    MOTHER = 'MOTHER',
-    SON = 'SON',
-    DAUGHTER = 'DAUGHTER',
-    HUSBAND = 'HUSBAND',
-    WIFE = 'WIFE',
-    BROTHER = 'BROTHER',
-    SISTER = 'SISTER',
-    FRIEND = 'FRIEND',
-    GRAND_FATHER = 'GRAND_FATHER',
-    GRAND_MOTHER = 'GRAND_MOTHER',
-    GRAND_SON = 'GRAND_SON',
-    GRAND_DAUGHTER = 'GRAND_DAUGHTER',
-    UNCLE = 'UNCLE',
-    AUNT = 'AUNT',
-    OTHER = 'OTHER',
-}
 
 export enum NotificationTokenProvider {
     EXPO = 'EXPO',
@@ -68,13 +34,7 @@ export enum PairedStatus {
     UNPAIRED = "UNPAIRED",
 }
 
-export interface RegisterDeviceBody {
-    deviceId: string;
-    deviceType: DeviceType;
-    deviceName?: string;
-    platform?: string;
-    expoPushToken: string;
-}
+
 
 export interface CreatePaymentRequestBody {
     merchantName: string;
@@ -95,14 +55,6 @@ export interface GeneratePairingCodeBody {
     deviceId: string;
 }
 
-export interface ConnectPairingBody {
-    pairingCode: string;
-    deviceId: string;
-    deviceType: DeviceType;
-    deviceName?: string;
-    platform?: string;
-    expoPushToken: string;
-}
 
 export interface RenameDeviceBody {
     name: string;
@@ -124,4 +76,9 @@ export interface ApiResponse<T = unknown> {
         total: number;
         totalPages: number;
     };
+}
+
+export interface JwtPayload {
+    email: string;
+    accountType: AccountType;
 }
