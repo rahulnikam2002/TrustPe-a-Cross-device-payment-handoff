@@ -1,3 +1,5 @@
+## [1.4.0](https://github.com/rahulnikam2002/TrustPe-a-Cross-device-payment-handoff/compare/v1.3.0...v1.4.0) (2026-08-03)
+
 ## [1.3.0](https://github.com/rahulnikam2002/TrustPe-a-Cross-device-payment-handoff/compare/v1.2.0...v1.3.0) (2026-08-02)
 
 ## [1.2.0](https://github.com/rahulnikam2002/TrustPe-a-Cross-device-payment-handoff/compare/v1.1.4...v1.2.0) (2026-08-02)
