@@ -1,5 +1,5 @@
 import { ERROR_MESSAGES } from "@trustpe/constants";
-import { ConflictError, NotFoundError } from "../../../errors";
+import { BadRequestError, ConflictError, NotFoundError } from "../../../errors";
 import { hash, compare } from "bcryptjs";
 import { ChangePasswordDto, CreateUserDto, LoginUserDto, UpdateUserDto, UserResponseDto } from "../dto";
 import { IUserRepository } from "../repositories";
@@ -99,10 +99,18 @@ export class UserService implements IUserService {
 
     async loginWithGoogle(googleToken: string): Promise<UserResponseDto> {
         try {
-            const ticket = await this.googleClient.verifyIdToken({
-                idToken: googleToken,
-                audience: process.env.GOOGLE_CLIENT_ID,
-            })
+            let ticket;
+            try {
+                ticket = await this.googleClient.verifyIdToken({
+                    idToken: googleToken,
+                    audience: process.env.GOOGLE_CLIENT_ID,
+                })
+            } catch (verifyError) {
+                logger.error({ err: verifyError }, "Invalid Google token.");
+                throw new BadRequestError(ERROR_MESSAGES.INVALID_GOOGLE_TOKEN);
+            }
+
+            logger.info("Google token verified successfully.");
 
             const payload = ticket.getPayload();
             if (!payload) {
@@ -110,9 +118,11 @@ export class UserService implements IUserService {
                 throw new NotFoundError(ERROR_MESSAGES.USER_NOT_FOUND);
             }
 
+            logger.info(`Google token payload: ${JSON.stringify(payload)}`);
             const findUserByGoogleId = await this.userRepository.findByGoogleId(payload.sub);
 
             if (!findUserByGoogleId) {
+                logger.info(`No user found with Google ID: ${payload.sub}. Creating a new user.`);
                 const newUser: IUser = {
                     username: payload.email?.split('@')[0] || `GoogleUser@_${Date.now()}_${googleToken.slice(0, 5)}`,
                     accountType: AccountType.USER,
@@ -143,6 +153,7 @@ export class UserService implements IUserService {
             return this.mapToUserResponseDto({ ...findUserByGoogleId, authToken: token });
         }
         catch (error) {
+            logger.error(`Error during Google login: ${error}`);
             throw error;
         }
     }
