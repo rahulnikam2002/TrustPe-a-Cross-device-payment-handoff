@@ -8,6 +8,7 @@ import { SplashScreen } from "../features/onboarding/screens/SplashScreen";
 import { AuthNavigator } from "./AuthNavigator";
 import { AppNavigator } from "./AppNavigator";
 import { navigationRef } from "./navigationRef";
+import { useDeviceStore } from "../shared/store/deviceStore";
 
 const MIN_SPLASH_DURATION_MS = 2000;
 
@@ -53,6 +54,11 @@ export function RootNavigator() {
   const isAppReady = useAppReady();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const [isMinDurationElapsed, setIsMinDurationElapsed] = useState(false);
+  const isDeviceRegistered = (useDeviceStore((state) => state.deviceId)?.length ?? 0) > 0;
+  console.log({
+    isDeviceRegistered,
+    deviceId: useDeviceStore((state) => state.deviceId),
+  });
 
   useEffect(() => {
     const timer = setTimeout(() => setIsMinDurationElapsed(true), MIN_SPLASH_DURATION_MS);
@@ -65,7 +71,7 @@ export function RootNavigator() {
 
   return (
     <NavigationContainer ref={navigationRef} theme={navTheme} linking={linking}>
-      {isAuthenticated ? <AppNavigator /> : <AuthNavigator />}
+      {isAuthenticated ? <AppNavigator shouldShowDeviceRegistrationScreen={!isDeviceRegistered} /> : <AuthNavigator />}
     </NavigationContainer>
   );
 }
