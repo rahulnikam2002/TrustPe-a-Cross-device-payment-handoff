@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, StyleProp, StyleSheet, Text, View, ViewSt
 import { Ionicons } from "@expo/vector-icons";
 import { colors, typography } from "../../theme";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "danger";
+type ButtonVariant = "primary" | "secondary" | "outline" | "danger" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
 type IconPosition = "left" | "right" | "extreme-left" | "extreme-right";
 
@@ -45,6 +45,11 @@ const variantStyles = {
     backgroundColor: colors.danger,
     textColor: colors.white,
     borderColor: colors.danger,
+  },
+  ghost: {
+    backgroundColor: "transparent",
+    textColor: colors.primary,
+    borderColor: "transparent",
   },
 };
 
