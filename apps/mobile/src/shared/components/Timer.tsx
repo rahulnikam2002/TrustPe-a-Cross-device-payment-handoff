@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     paddingHorizontal: 4,
     paddingVertical: 2,
-    borderRadius: 2,
+    borderRadius: 4,
     gap: 3,
   },
 });
