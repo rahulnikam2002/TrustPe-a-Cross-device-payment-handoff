@@ -21,3 +21,29 @@ export interface UserResponseDto {
     isPhoneVerified: boolean;
     authToken: string;
 }
+
+export interface RegisterDeviceDto {
+    deviceId: string;
+    deviceName: string;
+    deviceType: "PRIMARY" | "PAYMENT";
+    platform: "IOS" | "ANDROID";
+    pushToken?: string;
+}
+
+export enum AccountType {
+    USER = "USER",
+    ADMIN = "ADMIN",
+}
+
+export interface RegisterDeviceResponseDto {
+    id: string;
+    deviceId: string;
+    deviceName: string;
+    platform: "IOS" | "ANDROID";
+    pushToken?: string;
+    accountType: AccountType;
+}
+
+
+
+export type DeviceRole = "PRIMARY" | "PAYMENT";
