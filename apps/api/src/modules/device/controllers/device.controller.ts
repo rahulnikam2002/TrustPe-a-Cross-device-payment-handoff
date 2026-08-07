@@ -13,7 +13,7 @@ export class DeviceController {
     async registerDevice(req: Request, res: Response, next: NextFunction): Promise<void> {
         try {
             const dto = { ...req.body, userId: req.user?._id }
-            logger.info(`Received request to register device with ID ${dto}.`);
+            logger.info(`Received request to register device with ID ${JSON.stringify(dto)}.`);
 
             const responseDto = await this.deviceService.registerDevice(dto);
 
