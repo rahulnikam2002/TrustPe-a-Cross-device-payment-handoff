@@ -4,6 +4,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DeviceHeader } from "../components/DeviceHeader";
 import MobilePaymentIcon from "../../../../assets/mobile/payments_mobile.svg";
 import { CallOut } from "../../../shared/components/Callout";
+import { Card } from "../../../shared/components";
+import { Spacer } from "../../../shared/components/Spacer";
+import { Timer } from "../../../shared/components/Timer";
 
 export const PrimaryDevicePairingScreen = () => {
   const insets = useSafeAreaInsets();
@@ -33,6 +36,24 @@ export const PrimaryDevicePairingScreen = () => {
             title="Secure & End-to-End Encrypted"
             description="Your devices are connected directly to your trusted payment device. No one else can access or approve your payments."
           />
+
+          <Spacer size={15} />
+
+          <Card>
+            <View style={styles.scanQRContainerHeader}>
+              <View style={styles.scanQRContainerHeaderLeft}>
+                <Text style={{ ...typography.bodySmall, color: colors.textPrimary, fontWeight: "600" }}>
+                  Scan this QR on your Payment Device
+                </Text>
+                <Text style={{ ...typography.caption }}>
+                  Open TrustPe on your Payment Device and tap on the "Pair New Device" option to scan.
+                </Text>
+              </View>
+              <View>
+                <Timer duration={20} onComplete={() => console.log("Comp.")} />
+              </View>
+            </View>
+          </Card>
         </ScrollView>
       </View>
     </View>
@@ -72,5 +93,12 @@ const styles = StyleSheet.create({
     flex: 7.7,
     backgroundColor: colors.background,
     padding: spacing.lg,
+  },
+  scanQRContainerHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  scanQRContainerHeaderLeft: {
+    width: "70%",
   },
 });
