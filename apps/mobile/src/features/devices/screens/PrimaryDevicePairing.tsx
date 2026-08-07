@@ -10,10 +10,28 @@ import { Timer } from "../../../shared/components/Timer";
 import { QRCode } from "../../../shared/components/QRCode";
 import { DividerWithText } from "../../../shared/components/DividerWithText";
 import { useState } from "react";
+import * as Clipboard from "expo-clipboard";
+import { pressableClickWithVibration } from "../../../shared/utils/clicks";
+import { Ionicons } from "@expo/vector-icons";
 
 export const PrimaryDevicePairingScreen = () => {
   const [qrCodeValue, setQRCodeValue] = useState("7K3P 9M2D");
+  const [copyBtnText, setCopyBtnText] = useState("Copy");
+  const [copyBtnIcon, setCopyBtnIcon] = useState<keyof typeof Ionicons.glyphMap>("copy-outline");
   const insets = useSafeAreaInsets();
+
+  const copyToClipboard = (text: string) => {
+    pressableClickWithVibration(async () => {
+      await Clipboard.setStringAsync(text);
+      setCopyBtnText("Copied");
+      setCopyBtnIcon("checkmark-outline");
+      setTimeout(() => {
+        setCopyBtnText("Copy");
+        setCopyBtnIcon("copy-outline");
+      }, 2000);
+    });
+  };
+
   return (
     <View style={styles.container}>
       <View
@@ -77,13 +95,13 @@ export const PrimaryDevicePairingScreen = () => {
               </View>
               <View style={styles.customCodeContainerRight}>
                 <Button
-                  title="Copy"
+                  title={copyBtnText}
                   fullWidth={false}
                   size="md"
                   variant="ghost"
-                  icon="copy-outline"
+                  icon={copyBtnIcon}
                   iconSize={15}
-                  onPress={() => {}}
+                  onPress={() => copyToClipboard(qrCodeValue)}
                 />
               </View>
             </View>
