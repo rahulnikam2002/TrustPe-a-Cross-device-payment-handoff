@@ -4,11 +4,15 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { DeviceHeader } from "../components/DeviceHeader";
 import MobilePaymentIcon from "../../../../assets/mobile/payments_mobile.svg";
 import { CallOut } from "../../../shared/components/Callout";
-import { Card } from "../../../shared/components";
+import { Button, Card } from "../../../shared/components";
 import { Spacer } from "../../../shared/components/Spacer";
 import { Timer } from "../../../shared/components/Timer";
+import { QRCode } from "../../../shared/components/QRCode";
+import { DividerWithText } from "../../../shared/components/DividerWithText";
+import { useState } from "react";
 
 export const PrimaryDevicePairingScreen = () => {
+  const [qrCodeValue, setQRCodeValue] = useState("7K3P 9M2D");
   const insets = useSafeAreaInsets();
   return (
     <View style={styles.container}>
@@ -53,7 +57,51 @@ export const PrimaryDevicePairingScreen = () => {
                 <Timer duration={20} onComplete={() => console.log("Comp.")} />
               </View>
             </View>
+            <Spacer size={8} />
+            <View style={styles.qrCodeContainer}>
+              <Card>
+                <QRCode value={qrCodeValue} size={100} />
+              </Card>
+            </View>
+
+            <Spacer size={5} />
+            <DividerWithText />
+            <Spacer size={10} />
+
+            <View style={styles.customCodeContainer}>
+              <View style={styles.customCodeContainerLeft}>
+                <Text style={{ ...typography.caption, color: colors.textSecondary, fontWeight: "500" }}>
+                  Your pairing code
+                </Text>
+                <Text style={{ ...typography.title3, color: colors.primary, fontWeight: "700" }}>{qrCodeValue}</Text>
+              </View>
+              <View style={styles.customCodeContainerRight}>
+                <Button
+                  title="Copy"
+                  fullWidth={false}
+                  size="md"
+                  variant="ghost"
+                  icon="copy-outline"
+                  iconSize={15}
+                  onPress={() => {}}
+                />
+              </View>
+            </View>
+            <Spacer size={10} />
+            <Text style={{ ...typography.caption, textAlign: "center" }}>
+              Use this code if you can't scan the QR code.
+            </Text>
           </Card>
+
+          <Spacer size={15} />
+
+          <CallOut
+            iconName="bulb-outline"
+            title="Need help with pairing?"
+            description="Watch out comprehensive guide on how to pair your devices securely and easily."
+            actionText="View Guide"
+            onActionPress={() => console.log("View Guide")}
+          />
         </ScrollView>
       </View>
     </View>
@@ -101,4 +149,27 @@ const styles = StyleSheet.create({
   scanQRContainerHeaderLeft: {
     width: "70%",
   },
+  qrCodeContainer: {
+    alignItems: "center",
+    justifyContent: "center",
+    marginVertical: 10,
+  },
+  customCodeContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    width: "90%",
+    backgroundColor: colors.primaryLight,
+    alignSelf: "center",
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 10,
+  },
+  customCodeContainerLeft: {
+    width: "70%",
+    borderRightWidth: 1,
+    borderRightColor: colors.border,
+    paddingRight: 10,
+  },
+  customCodeContainerRight: {},
 });
