@@ -6,8 +6,8 @@ import { useAuthStore } from '../store/authStore';
  * This is the single source of truth for "app is ready to render navigation".
  */
 export function useAppReady(): boolean {
-    const isDeviceHydrated = useDeviceStore((state) => state.isHydrated);
+    // const isDeviceHydrated = useDeviceStore((state) => state.isHydrated);
     const isAuthHydrated = useAuthStore((state) => state.isHydrated);
 
-    return isDeviceHydrated && isAuthHydrated;
+    return isAuthHydrated;
 }
