@@ -23,7 +23,7 @@ export class DeviceService implements IDeviceService {
                     userId: isDeviceRegistered.userId,
                     platform: dto.platform,
                     deviceId: dto.deviceId,
-                    deviceType: isDeviceRegistered.deviceType,
+                    deviceType: dto.deviceType,
                     pushToken: dto.pushToken ?? isDeviceRegistered.pushToken,
                     isOnline: isDeviceRegistered.isOnline,
                     lastActiveAt: isDeviceRegistered.lastActiveAt,
@@ -39,7 +39,7 @@ export class DeviceService implements IDeviceService {
             const newDevice = await this.deviceRepository.registerDevice({
                 ...dto,
                 userId: dto.userId,
-                deviceType: DeviceType.PRIMARY,
+                deviceType: dto.deviceType,
                 isOnline: true,
                 lastActiveAt: new Date(),
                 pairedDeviceId: null,

@@ -1,3 +1,4 @@
+import { DeviceRole } from '@trustpe/types';
 import { NotificationPayload, UpiPaymentData } from '../types';
 
 export type AuthStackParamList = {
@@ -17,6 +18,11 @@ export type RootStackParamList = {
     JoinDevice: undefined;
     Profile: undefined;
     About: undefined;
+    DeviceRegister: undefined;
+    RegisterDeviceInformation: {
+        deviceRole: DeviceRole;
+    };
+    DeviceRegisterStack: undefined;
 };
 
 export type MainTabParamList = {

@@ -2,7 +2,17 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { colors, radius, spacing } from "../../theme";
 
-export type StatusChipStatus = "Pending" | "Delivered" | "Approved" | "Opened" | "Rejected" | "Expired" | "Cancelled";
+export type StatusChipStatus =
+  | "Pending"
+  | "Delivered"
+  | "Approved"
+  | "Opened"
+  | "Rejected"
+  | "Expired"
+  | "Cancelled"
+  | "PRIMARY"
+  | "PAYMENT"
+  | string;
 
 interface StatusChipConfig {
   label: string;
@@ -19,14 +29,18 @@ const CONFIG: Record<StatusChipStatus, StatusChipConfig> = {
   Rejected: { label: "Rejected", bg: colors.dangerLight, fg: colors.danger, dot: colors.danger },
   Expired: { label: "Expired", bg: colors.neutralLight, fg: colors.textSecondary, dot: colors.textTertiary },
   Cancelled: { label: "Cancelled", bg: colors.neutralLight, fg: colors.textSecondary, dot: colors.textTertiary },
+  PRIMARY: { label: "Primary", bg: colors.primaryLight, fg: colors.primary, dot: colors.primary },
+  PAYMENT: { label: "Payment", bg: colors.successLight, fg: colors.success, dot: colors.success },
 };
 
 interface StatusChipProps {
-  status: StatusChipStatus | string;
+  status: StatusChipStatus;
   size?: "sm" | "md";
+  showDot?: boolean;
+  customText?: string;
 }
 
-export function StatusChip({ status, size = "md" }: StatusChipProps) {
+export function StatusChip({ status, size = "md", showDot = true, customText }: StatusChipProps) {
   const config = CONFIG[status as StatusChipStatus] ?? {
     label: status,
     bg: colors.neutralLight,
@@ -36,8 +50,10 @@ export function StatusChip({ status, size = "md" }: StatusChipProps) {
 
   return (
     <View style={[styles.chip, { backgroundColor: config.bg }, size === "sm" && styles.chipSm]}>
-      <View style={[styles.dot, { backgroundColor: config.dot }]} />
-      <Text style={[styles.label, { color: config.fg }, size === "sm" && styles.labelSm]}>{config.label}</Text>
+      {showDot && <View style={[styles.dot, { backgroundColor: config.dot }]}></View>}
+      <Text style={[styles.label, { color: config.fg }, size === "sm" && styles.labelSm]}>
+        {customText ? customText : config.label}
+      </Text>
     </View>
   );
 }

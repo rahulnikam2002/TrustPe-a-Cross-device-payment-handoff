@@ -25,7 +25,7 @@ interface SettingRow {
 export function SettingsScreen() {
   const navigation = useNavigation<Nav>();
   const deviceName = useDeviceStore((state) => state.deviceName);
-  const deviceType = useDeviceStore((state) => state.deviceType);
+  const deviceType = useDeviceStore((state) => state.deviceName);
   const reset = useDeviceStore((state) => state.reset);
   const logout = useLogout();
   const [signOutVisible, setSignOutVisible] = useState(false);

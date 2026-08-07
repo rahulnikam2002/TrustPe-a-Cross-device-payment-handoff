@@ -1,16 +1,19 @@
 import React, { useCallback, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
 
 import { colors, spacing, typography } from "../../../theme";
 import { Button, Card, BottomSheet, BottomSheetHandle, Input } from "../../../shared/components";
 import { Spacer } from "../../../shared/components/Spacer";
 import { useAuthentication } from "../hooks/useLogin";
 import { useSignupAuth } from "../hooks/useRegistration";
+import { CallOut } from "../../../shared/components/Callout";
+import MoneyTransferImg from "../../../../assets/mobile/Money_Transfer.svg";
 // import { GoogleAuthService } from "../../../shared/services/google/google.service";
 
 export const LoginScreen = () => {
+  const Icon: React.ComponentType<any> = MoneyTransferImg;
+
   // API CALLS
   const { mutate, isPending } = useAuthentication();
   const { mutate: signUpUser, isPending: registrationLoading } = useSignupAuth();
@@ -81,10 +84,19 @@ export const LoginScreen = () => {
           styles.upperContainerBanner,
           {
             paddingTop: insets.top,
+            width: "100%",
+            height: "100%",
           },
         ]}
       >
         {/* Banner Content */}
+        <View style={styles.logoContainer}>
+          <Text style={styles.logoText}>Trust</Text>
+          <Text style={styles.logoPrimaryText}>Pe</Text>
+        </View>
+        <View style={{ flex: 1, alignItems: "center", justifyContent: "center", position: "relative", top: 50 }}>
+          <Icon width={400} height={360} viewBox="0 0 1000 1000" />
+        </View>
       </View>
 
       {/* Bottom Section - 60% */}
@@ -100,19 +112,11 @@ export const LoginScreen = () => {
 
           <Spacer size={20} />
 
-          <Card style={styles.secureContainer} elevation={"sm"}>
-            <View style={styles.iconContainer}>
-              <Ionicons name="shield-checkmark-sharp" size={22} color={colors.banking} />
-            </View>
-
-            <View style={{ flex: 1 }}>
-              <Text style={styles.secureText}>Secure. Private. Encrypted.</Text>
-
-              <Text style={styles.secureTextDesc}>
-                Your payments and data are protected with end-to-end encryption.
-              </Text>
-            </View>
-          </Card>
+          <CallOut
+            iconName="shield-checkmark-sharp"
+            title="Secure. Private. Encrypted."
+            description="Your payments and data are protected with end-to-end encryption."
+          />
           <Spacer size={20} />
 
           <Button
@@ -187,18 +191,11 @@ export const LoginScreen = () => {
           <Text style={styles.pageDesc}>Login to continue with your TrustPe account.</Text>
 
           <Spacer size={20} />
-
-          <Card style={styles.secureContainer} elevation={"sm"}>
-            <View style={styles.iconContainer}>
-              <Ionicons name="lock-closed-sharp" size={22} color={colors.banking} />
-            </View>
-
-            <View style={{ flex: 1 }}>
-              <Text style={styles.secureText}>Secure. Private. Encrypted.</Text>
-
-              <Text style={styles.secureTextDesc}>Your password and data are protected with strongest encryption.</Text>
-            </View>
-          </Card>
+          <CallOut
+            iconName="lock-closed-sharp"
+            title="Secure. Private. Encrypted."
+            description="Your password and data are protected with strongest encryption."
+          />
 
           <Spacer size={20} />
 
@@ -273,6 +270,25 @@ const styles = StyleSheet.create({
   upperContainerBanner: {
     flex: 3.5,
     // backgroundColor: colors.primary,
+  },
+
+  logoContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
+    top: 30,
+  },
+
+  logoText: {
+    ...typography.title2,
+    fontWeight: "700",
+  },
+
+  logoPrimaryText: {
+    ...typography.title2,
+    color: colors.primary,
+    fontWeight: "700",
   },
 
   lowerAuthArea: {

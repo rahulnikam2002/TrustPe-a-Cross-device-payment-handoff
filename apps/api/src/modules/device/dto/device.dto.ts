@@ -4,11 +4,12 @@
  */
 
 import { AccountType } from "../../../types";
-import { DevicePlatform } from "../types/user.types";
+import { DevicePlatform, DeviceType } from "../types/user.types";
 
 export interface RegisterDeviceRequestDto {
     deviceId: string;
     deviceName: string;
+    deviceType: DeviceType,
     platform: DevicePlatform;
     pushToken?: string;
     userId: string;
