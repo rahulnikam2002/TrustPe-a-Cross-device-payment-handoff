@@ -5,14 +5,13 @@ import { QRScannerScreen } from "../features/payment/screens/QRScannerScreen";
 import { AmountScreen } from "../features/payment/screens/AmountScreen";
 import { ApprovalScreen } from "../features/payment/screens/ApprovalScreen";
 import { PaymentDetailsScreen } from "../features/history/screens/PaymentDetailsScreen";
-import { PairDeviceScreen } from "../features/devices/screens/PairDeviceScreen";
-import { JoinDeviceScreen } from "../features/devices/screens/JoinDeviceScreen";
 import { ProfileScreen } from "../features/settings/screens/ProfileScreen";
 import { AboutScreen } from "../features/settings/screens/AboutScreen";
 import { DeviceRegisterScreen } from "../features/devices/screens/DeviceRegister";
 import { RegisterDeviceInformation } from "../features/devices/screens/RegisterDeviceInformation";
 import { MainTabs } from "./MainTabs";
 import { RootStackParamList } from "./types";
+import { PrimaryDevicePairingScreen } from "../features/devices/screens/PrimaryDevicePairing";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -37,6 +36,8 @@ export function AppNavigator({ shouldShowDeviceRegistrationScreen = true }: AppN
     >
       <Stack.Screen name="DeviceRegisterStack" component={DeviceRegisterNavigator} />
 
+      <Stack.Screen name="PrimaryDevicePairing" component={PrimaryDevicePairingScreen} />
+
       <Stack.Screen name="Main" component={MainTabs} />
 
       <Stack.Screen name="Scanner" component={QRScannerScreen} />
@@ -58,24 +59,6 @@ export function AppNavigator({ shouldShowDeviceRegistrationScreen = true }: AppN
         options={{
           headerShown: true,
           title: "Payment Details",
-        }}
-      />
-
-      <Stack.Screen
-        name="PairDevice"
-        component={PairDeviceScreen}
-        options={{
-          headerShown: true,
-          title: "Pair Device",
-        }}
-      />
-
-      <Stack.Screen
-        name="JoinDevice"
-        component={JoinDeviceScreen}
-        options={{
-          headerShown: true,
-          title: "Join Device",
         }}
       />
 
