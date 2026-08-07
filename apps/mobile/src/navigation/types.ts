@@ -23,6 +23,7 @@ export type RootStackParamList = {
         deviceRole: DeviceRole;
     };
     DeviceRegisterStack: undefined;
+    PrimaryDevicePairing: undefined;
 };
 
 export type MainTabParamList = {
