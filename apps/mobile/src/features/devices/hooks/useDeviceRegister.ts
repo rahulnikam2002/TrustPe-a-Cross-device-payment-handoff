@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query"
 import { RegisterDeviceDto, RegisterDeviceResponseDto } from "@trustpe/types";
-import { registerDeviceApi } from "../services/registerDevice.api";
+import { deviceApi } from "../services/device.api";
 import { useDeviceStore } from "../../../shared/store/deviceStore";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../../../navigation/types";
@@ -13,7 +13,7 @@ export const useDeviceRegister = () => {
     const navigation = useNavigation<Nav>();
 
     return useMutation<RegisterDeviceResponseDto, Error, RegisterDeviceDto>({
-        mutationFn: registerDeviceApi.registerDevice,
+        mutationFn: deviceApi.registerDevice,
         retry: false,
         onError: (error) => {
             console.error("Device registration failed:", error.message);
