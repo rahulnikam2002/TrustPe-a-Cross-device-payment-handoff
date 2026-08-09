@@ -1,7 +1,7 @@
 import { Model } from "mongoose";
 import { IDeviceRepository } from "./device.repository.interface";
 import { RegisterDeviceRequestDto } from "../dto";
-import { IDevice } from "../types/user.types";
+import { DeviceType, IDevice } from "../types/user.types";
 
 export class DeviceRepository implements IDeviceRepository {
     constructor(
@@ -19,4 +19,9 @@ export class DeviceRepository implements IDeviceRepository {
     async updateDevice(deviceId: string, updateData: IDevice): Promise<IDevice | null> {
         return await this.deviceModel.findOneAndUpdate({ deviceId }, updateData, { new: true }).lean().exec();
     }
+
+    async checkDeviceType(deviceId: string, deviceType: DeviceType): Promise<boolean> {
+        return await this.deviceModel.exists({ deviceId, deviceType }) !== null;
+    }
+
 }
