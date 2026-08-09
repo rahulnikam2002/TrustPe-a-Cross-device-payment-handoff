@@ -30,6 +30,10 @@ export interface RegisterDeviceDto {
     pushToken?: string;
 }
 
+export interface GeneratePairingCodeDto {
+    deviceId: string;
+}
+
 export enum AccountType {
     USER = "USER",
     ADMIN = "ADMIN",
@@ -44,6 +48,11 @@ export interface RegisterDeviceResponseDto {
     accountType: AccountType;
 }
 
+export interface GeneratePairCodeResponseDto {
+    id: string;
+    pairCode: string;
+    expiresAt: Date;
+}
 
 
 export type DeviceRole = "PRIMARY" | "PAYMENT";
