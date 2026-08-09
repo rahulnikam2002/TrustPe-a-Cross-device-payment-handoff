@@ -1,5 +1,5 @@
 import mongoose, { Schema } from "mongoose";
-import { DevicePairRelationship, PairedStatus } from "../types";
+import { DevicePairRelationship, PairedStatus } from "../../types";
 
 export interface DevicePair {
     primaryDeviceId: string;
