@@ -1,4 +1,4 @@
-import { PairedStatus } from "../../../types";
+import { DevicePairRelationship, PairedStatus } from "../../../types";
 
 export interface IPairingSession {
     pairCode: string;
@@ -7,6 +7,13 @@ export interface IPairingSession {
     expiresAt: Date;
     pairedStatus: PairedStatus;
     createdAt: Date;
+}
+
+export interface IDevicePair {
+    primaryDeviceId: string;
+    trustedDeviceId: string;
+    relationship: DevicePairRelationship;
+    pairedStatus: PairedStatus
 }
 
 export enum DeviceType {
