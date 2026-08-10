@@ -24,11 +24,11 @@ type Nav = NativeStackNavigationProp<RootStackParamList>;
 export function HomeScreen() {
   const navigation = useNavigation<Nav>();
   const deviceId = useDeviceStore((state) => state.deviceId);
-  const deviceType = useDeviceStore((state) => state.deviceType);
+  // const deviceType = useDeviceStore((state) => state.deviceType);
   const deviceName = useDeviceStore((state) => state.deviceName);
   const { data, isLoading, refetch, isRefetching } = useMyDevices(deviceId);
 
-  const isPrimary = deviceType === DeviceType.PRIMARY;
+  // const isPrimary = deviceType === DeviceType.PRIMARY;
   const pairedDevice = data?.pairedDevice ?? null;
 
   return (
@@ -45,7 +45,7 @@ export function HomeScreen() {
           categoryOfPayment="Healthcare"
           upiId="sauravnikam@okicici"
           paymentTime="2026-07-29T16:32:46.631Z"
-          onPress={() => navigation.navigate("Scanner")}
+          onPress={() => navigation.navigate("PrimaryDevicePairing")}
         />
 
         <Spacer size={20} />

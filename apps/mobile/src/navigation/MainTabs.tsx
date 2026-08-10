@@ -5,7 +5,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../theme";
 import { HomeScreen } from "../features/payment/screens/HomeScreen";
 import { PaymentHistoryScreen } from "../features/history/screens/PaymentHistoryScreen";
-import { MyDevicesScreen } from "../features/devices/screens/MyDevicesScreen";
 import { SettingsScreen } from "../features/settings/screens/SettingsScreen";
 import { MainTabParamList } from "./types";
 import { QRScannerScreen } from "../features/payment/screens/QRScannerScreen";
@@ -51,7 +50,7 @@ export function MainTabs() {
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="History" component={PaymentHistoryScreen} />
       <Tab.Screen name="Scan" component={QRScannerScreen} />
-      <Tab.Screen name="Devices" component={MyDevicesScreen} />
+      <Tab.Screen name="Devices" component={QRScannerScreen} />
       <Tab.Screen name="Settings" component={SettingsScreen} />
     </Tab.Navigator>
   );

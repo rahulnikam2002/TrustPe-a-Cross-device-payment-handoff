@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Card } from "./Card";
 import { Ionicons } from "@expo/vector-icons";
 import { colors, spacing, typography } from "../../theme";
@@ -7,9 +7,11 @@ interface CallOutProps {
   iconName?: keyof typeof Ionicons.glyphMap;
   title?: string;
   description?: string;
+  actionText?: string;
+  onActionPress?: () => void;
 }
 
-export const CallOut = ({ iconName, title, description }: CallOutProps) => {
+export const CallOut = ({ iconName, title, description, actionText, onActionPress }: CallOutProps) => {
   return (
     <Card style={styles.secureContainer} elevation={"none"}>
       <View style={styles.iconContainer}>
@@ -20,6 +22,15 @@ export const CallOut = ({ iconName, title, description }: CallOutProps) => {
         <Text style={styles.secureText}>{title}</Text>
 
         <Text style={styles.secureTextDesc}>{description}</Text>
+
+        {actionText && onActionPress && (
+          <TouchableOpacity style={{ flexDirection: "row", alignItems: "center", gap: spacing.xxs }}>
+            <Text style={{ ...typography.caption, color: colors.primary, fontWeight: "600" }} onPress={onActionPress}>
+              {actionText}
+            </Text>
+            <Ionicons name="chevron-forward" color={colors.primary} />
+          </TouchableOpacity>
+        )}
       </View>
     </Card>
   );
@@ -43,6 +54,7 @@ const styles = StyleSheet.create({
 
   secureTextDesc: {
     ...typography.caption,
+    marginBottom: spacing.xs,
   },
 
   iconContainer: {

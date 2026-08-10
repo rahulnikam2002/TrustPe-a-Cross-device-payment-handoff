@@ -5,4 +5,5 @@ import { authHandler } from '../../../middlewares/authHandler';
 
 router.post("/register", authHandler, deviceController.registerDevice.bind(deviceController));
 
+
 export default router;

@@ -30,6 +30,10 @@ export interface RegisterDeviceDto {
     pushToken?: string;
 }
 
+export interface GeneratePairingCodeDto {
+    deviceId: string;
+}
+
 export enum AccountType {
     USER = "USER",
     ADMIN = "ADMIN",
@@ -42,6 +46,32 @@ export interface RegisterDeviceResponseDto {
     platform: "IOS" | "ANDROID";
     pushToken?: string;
     accountType: AccountType;
+}
+
+export interface GeneratePairCodeResponseDto {
+    id: string;
+    pairCode: string;
+    expiresAt: Date;
+}
+
+export enum DevicePairRelationship {
+    SLEF = 'SELF',
+    FATHER = 'FATHER',
+    MOTHER = 'MOTHER',
+    SON = 'SON',
+    DAUGHTER = 'DAUGHTER',
+    HUSBAND = 'HUSBAND',
+    WIFE = 'WIFE',
+    BROTHER = 'BROTHER',
+    SISTER = 'SISTER',
+    FRIEND = 'FRIEND',
+    GRAND_FATHER = 'GRAND_FATHER',
+    GRAND_MOTHER = 'GRAND_MOTHER',
+    GRAND_SON = 'GRAND_SON',
+    GRAND_DAUGHTER = 'GRAND_DAUGHTER',
+    UNCLE = 'UNCLE',
+    AUNT = 'AUNT',
+    OTHER = 'OTHER',
 }
 
 

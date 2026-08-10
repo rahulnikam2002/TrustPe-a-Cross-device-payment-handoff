@@ -1,15 +1,6 @@
 import mongoose, { Schema } from "mongoose";
-import { PairedStatus } from "../types";
-
-
-export interface IPairingSession {
-    pairCode: string;
-    primaryDeviceId: string;
-    trustedDeviceId: string | null;
-    expiresAt: Date;
-    pairedStatus: PairedStatus;
-    createdAt: Date;
-}
+import { PairedStatus } from "../../../types";
+import { IPairingSession } from "../types/pairing.types";
 
 const PairingSessionSchema = new Schema<IPairingSession>(
     {
@@ -17,6 +8,7 @@ const PairingSessionSchema = new Schema<IPairingSession>(
             type: String,
             required: true,
             index: true,
+            unique: true,
         },
         primaryDeviceId: {
             type: String,
@@ -58,5 +50,16 @@ PairingSessionSchema.virtual("trustedDevice", {
     foreignField: "deviceId",
     justOne: true,
 });
+
+// Ensure that only one active pairing session exists for a primary device at any given time.
+PairingSessionSchema.index(
+    { primaryDeviceId: 1 },
+    {
+        unique: true,
+        partialFilterExpression: {
+            pairedStatus: PairedStatus.PENDING,
+        },
+    },
+);
 
 export const PairingSession = mongoose.model<IPairingSession>("PairingSession", PairingSessionSchema);

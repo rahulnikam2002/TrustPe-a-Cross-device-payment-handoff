@@ -54,6 +54,34 @@ export class DeviceService implements IDeviceService {
         }
     }
 
+    async findByDeviceId(deviceId: string): Promise<RegisterDeviceResponseDto | null> {
+        try {
+            const device = await this.deviceRepository.findDeviceById(deviceId);
+
+            if (!device) {
+                logger.info(`Device with ID ${deviceId} not found.`);
+                return null;
+            }
+
+            logger.info(`Device with ID ${deviceId} found.`);
+            return this.mapToUserResponseDto(device);
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+
+    async checkDeviceType(deviceId: string, deviceType: DeviceType): Promise<boolean> {
+        try {
+            const isDeviceTypeValid = await this.deviceRepository.checkDeviceType(deviceId, deviceType);
+            logger.info(`Checking if device with ID ${deviceId} has type ${deviceType}: ${isDeviceTypeValid ? 'Yes' : 'No'}`);
+            return isDeviceTypeValid;
+        }
+        catch (error) {
+            throw error;
+        }
+    }
+
 
     private mapToUserResponseDto(device: any): RegisterDeviceResponseDto {
         return {
