@@ -270,7 +270,11 @@ importers:
         specifier: ^13.1.3
         version: 13.1.3
 
-  packages/schemas: {}
+  packages/schemas:
+    dependencies:
+      '@trustpe/types':
+        specifier: workspace:*
+        version: link:../types
 
   packages/types: {}
 
