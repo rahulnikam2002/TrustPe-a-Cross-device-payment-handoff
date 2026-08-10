@@ -1,14 +1,8 @@
 import mongoose, { Schema } from "mongoose";
 import { DevicePairRelationship, PairedStatus } from "../../../types";
+import { IDevicePair } from "../types/pairing.types";
 
-export interface DevicePair {
-    primaryDeviceId: string;
-    trustedDeviceId: string;
-    relationship: DevicePairRelationship;
-    pairedStatus: PairedStatus
-}
-
-const DevicePairSchema = new Schema<DevicePair>({
+const DevicePairSchema = new Schema<IDevicePair>({
     primaryDeviceId: {
         type: String,
         ref: "Device",
@@ -18,6 +12,7 @@ const DevicePairSchema = new Schema<DevicePair>({
         type: String,
         ref: "Device",
         required: true,
+        unique: true,
     },
     relationship: {
         type: String,
@@ -50,4 +45,4 @@ DevicePairSchema.virtual("trustedDevice", {
     justOne: true,
 });
 
-export const DevicePairModel = mongoose.model<DevicePair>("DevicePair", DevicePairSchema);
+export const DevicePairModel = mongoose.model<IDevicePair>("DevicePair", DevicePairSchema);
