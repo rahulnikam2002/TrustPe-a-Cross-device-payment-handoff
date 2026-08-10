@@ -128,12 +128,13 @@ export class PairingRepository implements IPairingDeviceRepository {
                 { $set: data },
                 { new: true },
             )
+            .lean()
             .exec();
 
         if (!updatedSession) {
             throw new Error("Pairing session not found");
         }
 
-        return updatedSession;
+        return updatedSession as IPairingSession;
     }
 }
