@@ -10,8 +10,8 @@ export interface GeneratePairCodeRequestDto {
     deviceId: string;
 }
 
-export interface PairDeviceRequestDto {
-    deviceId: string;
+export interface ConnectWithPrimaryDeviceRequestDto {
+    paymentDeviceId: string;
     relationship: DevicePairRelationship;
     pairCode: string;
 }
@@ -27,6 +27,9 @@ export interface GeneratePairCodeResponseDto {
     expiresAt: Date;
 }
 
-export interface PairDeviceResponseDto {
+export interface ConnectWithPrimaryDeviceResponseDto {
     id: string;
+    primaryDeviceId: string;
+    relationship: DevicePairRelationship;
+    createdAt: Date;
 }
