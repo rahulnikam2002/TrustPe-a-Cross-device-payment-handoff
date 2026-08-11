@@ -26,4 +26,5 @@ export interface RegisterDeviceResponseDto {
     platform: DevicePlatform;
     pushToken?: string;
     accountType: AccountType;
+    deviceType: DeviceType;
 }
