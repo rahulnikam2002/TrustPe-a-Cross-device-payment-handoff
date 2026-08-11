@@ -16,7 +16,13 @@ const getRelationshipOptions = () => {
   }));
 };
 
-export const EnterCodeToPair = () => {
+export const EnterCodeToPair = ({
+  onDevicePairing,
+  isPairingInProgess,
+}: {
+  onDevicePairing: (pairCode: string, relationShip: DevicePairRelationship) => void;
+  isPairingInProgess: boolean;
+}) => {
   const [pairingCode, setPairingCode] = useState(["", "", "", "", "", ""]);
 
   const [selectedRelationship, setSelectedRelationship] = useState<DevicePairRelationship | undefined>(undefined);
@@ -99,12 +105,11 @@ export const EnterCodeToPair = () => {
 
       <Button
         variant="primary"
-        onPress={() => {
-          console.log("Pairing code:", pairingCode.join(""), "Relationship:", selectedRelationship);
-        }}
+        onPress={() => onDevicePairing(pairingCode.join(""), selectedRelationship!)}
         title="Pair Device"
         icon="arrow-forward"
         iconPosition="extreme-right"
+        loading={isPairingInProgess}
       />
     </View>
   );
