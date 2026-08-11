@@ -1,18 +1,35 @@
 import { StyleSheet, Text, TextInput, View } from "react-native";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+
+import { DevicePairRelationship } from "@trustpe/types";
+
 import { colors, typography } from "../../../theme";
 import { Spacer } from "../../../shared/components/Spacer";
 import { Input } from "../../../shared/components";
+import { formatString } from "../../../shared/utils/formatters";
+import { Select } from "../../../shared/components/Select";
+
+const getRelationshipOptions = () => {
+  return Object.values(DevicePairRelationship).map((item) => ({
+    label: formatString(item),
+    value: item,
+  }));
+};
 
 export const EnterCodeToPair = () => {
   const [pairingCode, setPairingCode] = useState(["", "", "", "", "", ""]);
+
+  const [selectedRelationship, setSelectedRelationship] = useState<DevicePairRelationship | undefined>(undefined);
+
   const inputRefs = useRef<Array<TextInput | null>>([]);
+
+  const relationshipOptions = useMemo(() => getRelationshipOptions(), []);
 
   const onPairingCodeChange = (index: number, value: string) => {
     const digit = value.replace(/\D/g, "").slice(-1);
 
-    setPairingCode((prev) => {
-      const newCode = [...prev];
+    setPairingCode((previous) => {
+      const newCode = [...previous];
       newCode[index] = digit;
       return newCode;
     });
@@ -22,7 +39,7 @@ export const EnterCodeToPair = () => {
       return;
     }
 
-    if (digit && index < 5) {
+    if (digit && index < pairingCode.length - 1) {
       inputRefs.current[index + 1]?.focus();
     }
   };
@@ -50,11 +67,12 @@ export const EnterCodeToPair = () => {
             }}
             value={value}
             onChangeText={(text) => {
-              const digit = text.replace(/\D/g, "").slice(-1);
-              onPairingCodeChange(index, digit);
+              onPairingCodeChange(index, text);
             }}
-            onKeyPress={(event) => handleKeyPress(event, index)}
-            keyboardType="numeric"
+            onKeyPress={(event) => {
+              handleKeyPress(event, index);
+            }}
+            keyboardType="number-pad"
             maxLength={1}
             placeholder="-"
             fullWidth={false}
@@ -63,6 +81,19 @@ export const EnterCodeToPair = () => {
           />
         ))}
       </View>
+
+      <Spacer size={20} />
+
+      <Text style={styles.title}>Select the Relationship of the Primary device to your account.</Text>
+
+      <Spacer size={10} />
+
+      <Select<DevicePairRelationship>
+        placeholder="Relationship"
+        options={relationshipOptions}
+        value={selectedRelationship}
+        onChange={setSelectedRelationship}
+      />
     </View>
   );
 };
