@@ -17,9 +17,14 @@ const getRelationshipOptions = () => {
   }));
 };
 
-export const ScanToPair = () => {
+export const ScanToPair = ({
+  onDevicePairing,
+  isPairingInProgess,
+}: {
+  onDevicePairing: (pairCode: string, relationShip: DevicePairRelationship) => void;
+  isPairingInProgess: boolean;
+}) => {
   const [permission, requestPermission] = useCameraPermissions();
-  const [torchEnabled, setTorchEnabled] = useState(false);
   const [scanned, setScanned] = useState(false);
   const [scannedData, setScannedData] = useState<string | null>(null);
   const [selectedRelationship, setSelectedRelationship] = useState<DevicePairRelationship | undefined>(undefined);
@@ -34,8 +39,6 @@ export const ScanToPair = () => {
    * Camera barcode callbacks can fire multiple times before a
    * React state update has taken effect.
    */
-  const scannedRef = useRef(false);
-
   if (!permission) {
     return <View style={styles.scene} />;
   }
@@ -99,7 +102,6 @@ export const ScanToPair = () => {
         <CameraView
           style={StyleSheet.absoluteFill}
           facing="back"
-          enableTorch={torchEnabled}
           barcodeScannerSettings={{
             barcodeTypes: ["qr"],
           }}
@@ -149,12 +151,11 @@ export const ScanToPair = () => {
 
         <Button
           variant="primary"
-          onPress={() => {
-            console.log("scannedData:", scannedData, "Relationship:", selectedRelationship);
-          }}
+          onPress={() => onDevicePairing(scannedData!, selectedRelationship!)}
           title="Pair Device"
           icon="arrow-forward"
           iconPosition="extreme-right"
+          loading={isPairingInProgess}
         />
       </BottomSheet>
     </View>
