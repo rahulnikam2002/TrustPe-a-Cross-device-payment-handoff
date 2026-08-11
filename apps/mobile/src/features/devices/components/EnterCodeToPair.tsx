@@ -17,15 +17,11 @@ export const EnterCodeToPair = () => {
       return newCode;
     });
 
-    // When current input is cleared,
-    // move back to the previous input.
     if (!digit && index > 0) {
       inputRefs.current[index - 1]?.focus();
       return;
     }
 
-    // When a digit is entered,
-    // move to the next input.
     if (digit && index < 5) {
       inputRefs.current[index + 1]?.focus();
     }
