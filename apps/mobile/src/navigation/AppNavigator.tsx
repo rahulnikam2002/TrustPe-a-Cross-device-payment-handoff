@@ -37,7 +37,8 @@ export function AppNavigator({ shouldShowDeviceRegistrationScreen = true }: AppN
     >
       <Stack.Screen name="DeviceRegisterStack" component={DeviceRegisterNavigator} />
 
-      <Stack.Screen name="PrimaryDevicePairing" component={PrimaryDevicePairingScreen} />
+      {/* <Stack.Screen name="PrimaryDevicePairing" component={PrimaryDevicePairingScreen} /> */}
+      <Stack.Screen name="PrimaryDevicePairing" component={PaymentDevicePairingScreen} />
       <Stack.Screen name="PaymentDevicePairing" component={PaymentDevicePairingScreen} />
 
       <Stack.Screen name="Main" component={MainTabs} />
