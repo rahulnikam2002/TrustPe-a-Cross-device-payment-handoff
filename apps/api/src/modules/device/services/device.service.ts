@@ -91,6 +91,7 @@ export class DeviceService implements IDeviceService {
             platform: device.platform,
             pushToken: device.pushToken,
             accountType: device.accountType,
+            deviceType: device.deviceType,
         };
     }
 }
