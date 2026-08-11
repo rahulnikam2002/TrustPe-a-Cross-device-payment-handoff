@@ -22,7 +22,7 @@ export const colors = {
     textPrimary: '#0F172A',
     textSecondary: '#64748B',
     textTertiary: '#94A3B8',
-    white: '#fdfdff',
+    white: '#ffffff',
     black: '#000000',
     overlay: 'rgba(15, 23, 42, 0.5)',
     actionPrimary: "#2563EB",
