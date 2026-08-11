@@ -7,18 +7,33 @@ import { CallOut } from "../../../shared/components/Callout";
 import { SceneMap, TabBar, TabView } from "react-native-tab-view";
 import { ScanToPair } from "../components/ScanToPair";
 import { EnterCodeToPair } from "../components/EnterCodeToPair";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Spacer } from "../../../shared/components/Spacer";
-import { Card } from "../../../shared/components";
+import { BottomSheetHandle, Card } from "../../../shared/components";
 import { Ionicons } from "@expo/vector-icons";
-
-const renderScene = SceneMap({
-  scanToPair: () => <ScanToPair />,
-  codeToPair: () => <EnterCodeToPair />,
-});
+import { DevicePairRelationship } from "@trustpe/types";
+import { useDevicePairing } from "../hooks/useDevicePairing";
+import { useDeviceStore } from "../../../shared/store/deviceStore";
+import { useAuthStore } from "../../../shared/store/authStore";
 
 export const PaymentDevicePairingScreen = () => {
   const [index, setIndex] = useState(0);
+  const { mutate, isPending } = useDevicePairing();
+  const deviceDetails = useDeviceStore((state) => state);
+  const auth = useAuthStore((state) => state);
+
+  const handlePairDevice = (pairCode: string, relationShip: DevicePairRelationship) => {
+    console.log("Pairing device with code:", pairCode, "and relationship:", relationShip);
+    if (!deviceDetails.deviceId) {
+      auth.logout();
+      return;
+    }
+    mutate({
+      pairCode: pairCode,
+      relationship: relationShip,
+      paymentDeviceId: deviceDetails.deviceId ?? "",
+    });
+  };
 
   const [routes] = useState([
     {
@@ -30,6 +45,11 @@ export const PaymentDevicePairingScreen = () => {
       title: "Enter Code to Pair",
     },
   ]);
+
+  const renderScene = SceneMap({
+    scanToPair: () => <ScanToPair onDevicePairing={handlePairDevice} isPairingInProgess={isPending} />,
+    codeToPair: () => <EnterCodeToPair onDevicePairing={handlePairDevice} isPairingInProgess={isPending} />,
+  });
 
   const insets = useSafeAreaInsets();
 
