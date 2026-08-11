@@ -46,6 +46,7 @@ export interface RegisterDeviceResponseDto {
     platform: "IOS" | "ANDROID";
     pushToken?: string;
     accountType: AccountType;
+    deviceType: "PRIMARY" | "PAYMENT";
 }
 
 export interface GeneratePairCodeResponseDto {
