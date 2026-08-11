@@ -2,12 +2,39 @@ import { StyleSheet, Text, View } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { colors, radius, spacing, typography } from "../../../theme";
 import { Ionicons } from "@expo/vector-icons";
-import { Button } from "../../../shared/components";
-import { useState } from "react";
+import { BottomSheet, BottomSheetHandle, Button } from "../../../shared/components";
+import { useMemo, useRef, useState } from "react";
+import { toast } from "../../../shared/store/toastStore";
+import { Spacer } from "../../../shared/components/Spacer";
+import { Select } from "../../../shared/components/Select";
+import { DevicePairRelationship } from "@trustpe/types";
+import { formatString } from "../../../shared/utils/formatters";
+
+const getRelationshipOptions = () => {
+  return Object.values(DevicePairRelationship).map((item) => ({
+    label: formatString(item),
+    value: item,
+  }));
+};
 
 export const ScanToPair = () => {
   const [permission, requestPermission] = useCameraPermissions();
   const [torchEnabled, setTorchEnabled] = useState(false);
+  const [scanned, setScanned] = useState(false);
+  const [scannedData, setScannedData] = useState<string | null>(null);
+  const [selectedRelationship, setSelectedRelationship] = useState<DevicePairRelationship | undefined>(undefined);
+
+  const bottomSheetRef = useRef<BottomSheetHandle>(null);
+
+  const relationshipOptions = useMemo(() => getRelationshipOptions(), []);
+
+  /**
+   * Use a ref to immediately lock the scanner.
+   *
+   * Camera barcode callbacks can fire multiple times before a
+   * React state update has taken effect.
+   */
+  const scannedRef = useRef(false);
 
   if (!permission) {
     return <View style={styles.scene} />;
@@ -31,6 +58,41 @@ export const ScanToPair = () => {
     );
   }
 
+  const handleBarCodeScanned = (event: any) => {
+    if (scanned) {
+      return;
+    }
+
+    const data = event?.data?.trim();
+
+    if (!data) {
+      toast.error("This does not look like a valid QR code.");
+
+      // Allow scanning again.
+      setTimeout(() => {
+        setScanned(false);
+      }, 1000);
+
+      return;
+    }
+
+    if (data.length !== 6) {
+      toast.error("This does not look like a valid pairing code.");
+      setTimeout(() => {
+        setScanned(false);
+      }, 1000);
+
+      return;
+    }
+
+    setScanned(true);
+    setScannedData(data);
+
+    console.log("Scanned data:", data);
+
+    bottomSheetRef.current?.present();
+  };
+
   return (
     <View style={styles.scene}>
       <View style={styles.cameraWrapper}>
@@ -41,7 +103,7 @@ export const ScanToPair = () => {
           barcodeScannerSettings={{
             barcodeTypes: ["qr"],
           }}
-          // onBarcodeScanned={handleBarCodeScanned}
+          onBarcodeScanned={handleBarCodeScanned}
         />
 
         {/* Dark overlay */}
@@ -64,6 +126,37 @@ export const ScanToPair = () => {
           </View>
         </View>
       </View>
+
+      <BottomSheet
+        ref={bottomSheetRef}
+        snapPoints={["35%"]}
+        onDismiss={() => {
+          setScanned(false);
+        }}
+      >
+        <Text style={styles.title}>Select the Relationship of the Primary device to your account.</Text>
+
+        <Spacer size={10} />
+
+        <Select<DevicePairRelationship>
+          placeholder="Relationship"
+          options={relationshipOptions}
+          value={selectedRelationship}
+          onChange={setSelectedRelationship}
+        />
+
+        <Spacer size={20} />
+
+        <Button
+          variant="primary"
+          onPress={() => {
+            console.log("scannedData:", scannedData, "Relationship:", selectedRelationship);
+          }}
+          title="Pair Device"
+          icon="arrow-forward"
+          iconPosition="extreme-right"
+        />
+      </BottomSheet>
     </View>
   );
 };
@@ -209,5 +302,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
     borderRadius: radius.full,
+  },
+  title: {
+    ...typography.bodySmall,
+    fontWeight: "600",
+    color: colors.textPrimary,
   },
 });
