@@ -5,7 +5,7 @@ import { DevicePairRelationship } from "@trustpe/types";
 
 import { colors, typography } from "../../../theme";
 import { Spacer } from "../../../shared/components/Spacer";
-import { Input } from "../../../shared/components";
+import { Button, Input } from "../../../shared/components";
 import { formatString } from "../../../shared/utils/formatters";
 import { Select } from "../../../shared/components/Select";
 
@@ -93,6 +93,18 @@ export const EnterCodeToPair = () => {
         options={relationshipOptions}
         value={selectedRelationship}
         onChange={setSelectedRelationship}
+      />
+
+      <Spacer size={20} />
+
+      <Button
+        variant="primary"
+        onPress={() => {
+          console.log("Pairing code:", pairingCode.join(""), "Relationship:", selectedRelationship);
+        }}
+        title="Pair Device"
+        icon="arrow-forward"
+        iconPosition="extreme-right"
       />
     </View>
   );
