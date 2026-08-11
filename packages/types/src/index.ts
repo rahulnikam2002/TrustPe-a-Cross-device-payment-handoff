@@ -78,3 +78,18 @@ export enum DevicePairRelationship {
 
 
 export type DeviceRole = "PRIMARY" | "PAYMENT";
+
+
+export interface ConnectWithPrimaryDeviceRequestDto {
+    paymentDeviceId: string;
+    relationship: DevicePairRelationship;
+    pairCode: string;
+}
+
+
+export interface ConnectWithPrimaryDeviceResponseDto {
+    id: string;
+    primaryDeviceId: string;
+    relationship: DevicePairRelationship;
+    createdAt: Date;
+}
