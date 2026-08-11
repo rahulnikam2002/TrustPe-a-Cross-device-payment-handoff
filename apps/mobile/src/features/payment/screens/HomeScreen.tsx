@@ -25,11 +25,21 @@ export function HomeScreen() {
   const navigation = useNavigation<Nav>();
   const deviceId = useDeviceStore((state) => state.deviceId);
   // const deviceType = useDeviceStore((state) => state.deviceType);
-  const deviceName = useDeviceStore((state) => state.deviceName);
+  const deviceDetails = useDeviceStore((state) => state);
   const { data, isLoading, refetch, isRefetching } = useMyDevices(deviceId);
 
   // const isPrimary = deviceType === DeviceType.PRIMARY;
   const pairedDevice = data?.pairedDevice ?? null;
+
+  const handlePairDevicePress = () => {
+    if (deviceDetails.deviceType === DeviceType.PRIMARY) {
+      navigation.navigate("PrimaryDevicePairing");
+    } else if (deviceDetails.deviceType === DeviceType.PAYMENT) {
+      navigation.navigate("PaymentDevicePairing");
+    } else {
+      console.warn("Device type is not set. Cannot navigate to pairing screen.");
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
@@ -45,7 +55,7 @@ export function HomeScreen() {
           categoryOfPayment="Healthcare"
           upiId="sauravnikam@okicici"
           paymentTime="2026-07-29T16:32:46.631Z"
-          onPress={() => navigation.navigate("PrimaryDevicePairing")}
+          onPress={handlePairDevicePress}
         />
 
         <Spacer size={20} />
