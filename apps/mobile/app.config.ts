@@ -9,7 +9,7 @@ const config: ExpoConfig = {
   sdkVersion: "54.0.0",
   scheme: APPLICATION_CONFIG.scheme,
   orientation: "portrait",
-  icon: "./assets/icon.png",
+  icon: "./assets/TrustPe_App_Icon.png",
   userInterfaceStyle: "light",
   ios: {
     supportsTablet: true,
@@ -44,7 +44,7 @@ const config: ExpoConfig = {
     [
       "expo-notifications",
       {
-        icon: "./assets/icon.png",
+        icon: "./assets/TrustPe_App_Icon.png",
         color: "#1a73e8",
       },
     ],
