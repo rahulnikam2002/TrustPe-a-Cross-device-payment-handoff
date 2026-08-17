@@ -8,6 +8,7 @@ import { PaymentHistoryScreen } from "../features/history/screens/PaymentHistory
 import { SettingsScreen } from "../features/settings/screens/SettingsScreen";
 import { MainTabParamList } from "./types";
 import { QRScannerScreen } from "../features/payment/screens/QRScannerScreen";
+import { PaymentScanner } from "../features/payment/screens/PaymentScanner";
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -24,16 +25,26 @@ export function MainTabs() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
+
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textTertiary,
+
         tabBarStyle: {
           borderTopColor: colors.border,
           backgroundColor: colors.card,
           height: 60,
           paddingBottom: 60,
           paddingTop: 8,
+
+          // Hide bottom tab on Scan
+          display: route.name === "Scan" ? "none" : "flex",
         },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: "600" },
+
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: "600",
+        },
+
         tabBarIcon: ({ color, size, focused }) => (
           <Ionicons
             name={
@@ -48,9 +59,13 @@ export function MainTabs() {
       })}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
+
       <Tab.Screen name="History" component={PaymentHistoryScreen} />
-      <Tab.Screen name="Scan" component={QRScannerScreen} />
+
+      <Tab.Screen name="Scan" component={PaymentScanner} />
+
       <Tab.Screen name="Devices" component={QRScannerScreen} />
+
       <Tab.Screen name="Settings" component={SettingsScreen} />
     </Tab.Navigator>
   );
