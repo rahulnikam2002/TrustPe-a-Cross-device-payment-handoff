@@ -76,3 +76,20 @@ export const formatRelativeTime = (value: string | Date): string => {
 
     return formatDate(date, false);
 };
+
+
+/**
+ * The value can we any string, it can also be a string with special characters, spaces, or a CodeString (In camel case or in snake case) etc. If all caps then it should be always first letter caps else small This function will format the string to a more readable format. 
+ * @param value 
+ */
+export const formatString = (value: string) => {
+    // Replace underscores and hyphens with spaces
+    let formatted = value.replace(/[_-]/g, ' ');
+    return formatted
+        // Insert a space before all caps
+        .replace(/([a-z])([A-Z])/g, '$1 $2')
+        // Capitalize the first letter of each word
+        .replace(/\b\w/g, char => char.toUpperCase())
+        // Trim any leading or trailing spaces
+        .trim().at(0)?.toUpperCase() + formatted.slice(1).toLowerCase();
+}

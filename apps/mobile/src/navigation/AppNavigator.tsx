@@ -12,6 +12,7 @@ import { RegisterDeviceInformation } from "../features/devices/screens/RegisterD
 import { MainTabs } from "./MainTabs";
 import { RootStackParamList } from "./types";
 import { PrimaryDevicePairingScreen } from "../features/devices/screens/PrimaryDevicePairing";
+import { PaymentDevicePairingScreen } from "../features/devices/screens/PaymentDevicePairing";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -36,7 +37,9 @@ export function AppNavigator({ shouldShowDeviceRegistrationScreen = true }: AppN
     >
       <Stack.Screen name="DeviceRegisterStack" component={DeviceRegisterNavigator} />
 
+      {/* <Stack.Screen name="PrimaryDevicePairing" component={PrimaryDevicePairingScreen} /> */}
       <Stack.Screen name="PrimaryDevicePairing" component={PrimaryDevicePairingScreen} />
+      <Stack.Screen name="PaymentDevicePairing" component={PaymentDevicePairingScreen} />
 
       <Stack.Screen name="Main" component={MainTabs} />
 

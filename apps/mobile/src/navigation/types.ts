@@ -24,6 +24,7 @@ export type RootStackParamList = {
     };
     DeviceRegisterStack: undefined;
     PrimaryDevicePairing: undefined;
+    PaymentDevicePairing: undefined;
 };
 
 export type MainTabParamList = {

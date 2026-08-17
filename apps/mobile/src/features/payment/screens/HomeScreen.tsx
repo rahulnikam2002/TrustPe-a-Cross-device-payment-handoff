@@ -1,5 +1,5 @@
 import React from "react";
-import { Image, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -18,6 +18,7 @@ import { quickActionsConfig } from "../../../shared/config/quickActions.config";
 import { TrustedDevicePanel } from "../../../shared/components/TrustedDevicePanel";
 import { recentPaymentsDummyData, trustedDevicesDummyData } from "../../../shared/data/dummyData";
 import { RecentPayments } from "../../../shared/components/RecentPayments";
+import { Header } from "../../../shared/components/MainHeader";
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
@@ -25,18 +26,33 @@ export function HomeScreen() {
   const navigation = useNavigation<Nav>();
   const deviceId = useDeviceStore((state) => state.deviceId);
   // const deviceType = useDeviceStore((state) => state.deviceType);
-  const deviceName = useDeviceStore((state) => state.deviceName);
+  const deviceDetails = useDeviceStore((state) => state);
   const { data, isLoading, refetch, isRefetching } = useMyDevices(deviceId);
 
   // const isPrimary = deviceType === DeviceType.PRIMARY;
   const pairedDevice = data?.pairedDevice ?? null;
 
+  const handlePairDevicePress = () => {
+    if (deviceDetails.deviceType === DeviceType.PRIMARY) {
+      navigation.navigate("PrimaryDevicePairing");
+    } else if (deviceDetails.deviceType === DeviceType.PAYMENT) {
+      navigation.navigate("PaymentDevicePairing");
+    } else {
+      console.warn("Device type is not set. Cannot navigate to pairing screen.");
+    }
+  };
+
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
       <ScrollView
         contentContainerStyle={styles.content}
         refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
       >
+        <View>
+          <Header />
+          <Spacer size={20} />
+        </View>
+
         <SectionHeader title="Live Activity" actionLabel="View all" onActionPress={() => {}} />
         <LivePaymentActivity
           amount="250"
@@ -45,7 +61,7 @@ export function HomeScreen() {
           categoryOfPayment="Healthcare"
           upiId="sauravnikam@okicici"
           paymentTime="2026-07-29T16:32:46.631Z"
-          onPress={() => navigation.navigate("PrimaryDevicePairing")}
+          onPress={handlePairDevicePress}
         />
 
         <Spacer size={20} />
