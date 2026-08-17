@@ -55,7 +55,21 @@ const config: ExpoConfig = {
           "Allow Remote Pay to access your camera to scan UPI QR codes.",
       },
     ],
-    "@react-native-google-signin/google-signin"
+    "@react-native-google-signin/google-signin",
+    [
+      "expo-image-picker",
+      {
+        "photosPermission": "The app accesses your photos to let you share them with your friends.",
+        "colors": {
+          "cropToolbarColor": "#000000"
+        },
+        "dark": {
+          "colors": {
+            "cropToolbarColor": "#000000"
+          }
+        }
+      }
+    ]
   ],
   extra: {
     eas: {
