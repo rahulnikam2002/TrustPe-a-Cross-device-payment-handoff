@@ -4,7 +4,7 @@
  */
 
 import { AccountType } from "../../../types";
-import { DevicePlatform, DeviceType } from "../types/user.types";
+import { DevicePlatform, DeviceStatus, DeviceType } from "../types/user.types";
 
 export interface RegisterDeviceRequestDto {
     deviceId: string;
@@ -28,4 +28,16 @@ export interface RegisterDeviceResponseDto {
     accountType: AccountType;
     deviceType: DeviceType;
     pairedDeviceId?: string
+}
+
+export interface PairedDeviceInfoDto {
+    deviceId?: string;
+    deviceName?: string;
+    deviceType?: DeviceType;
+    platform?: DevicePlatform;
+}
+
+export interface GetPairedDeviceInfoResponseDto {
+    isPaired: boolean;
+    pairedDevice?: PairedDeviceInfoDto | null;
 }
