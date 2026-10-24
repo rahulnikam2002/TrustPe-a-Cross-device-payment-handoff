@@ -93,3 +93,35 @@ export interface ConnectWithPrimaryDeviceResponseDto {
     relationship: DevicePairRelationship;
     createdAt: Date;
 }
+
+export enum PaymentStatus {
+    PENDING = 'Pending',
+    DELIVERED = 'Delivered',
+    OPENED = 'Opened',
+    APPROVED = 'Approved',
+    REJECTED = 'Rejected',
+    EXPIRED = 'Expired',
+    CANCELLED = 'Cancelled',
+}
+
+export type categoryOfPayment =
+    | "Grocery Shop"
+    | "Store"
+    | "Restaurant"
+    | "Online Shopping"
+    | "Travel"
+    | "Entertainment"
+    | "Fule"
+    | "Utilities"
+    | "Education"
+    | "Healthcare"
+    | "Transport"
+    | "Banking"
+    | "Business"
+    | "Mobile Recharge"
+    | "Finance"
+    | "Shopping Mall"
+    | "Home Services"
+    | "Courier"
+    | "Bills"
+    | "Other";

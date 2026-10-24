@@ -87,6 +87,7 @@ export const PaymentScanner = () => {
         barcodeScannerSettings={{
           barcodeTypes: ["qr"],
         }}
+        onBarcodeScanned={(e) => console.log(e.data)}
       />
 
       <ScannerOverlay />
@@ -116,7 +117,10 @@ export const PaymentScanner = () => {
         <BlurView intensity={80} tint="dark" style={[StyleSheet.absoluteFillObject]} />
 
         <View style={styles.bottomContent}>
-          <TouchableOpacity style={styles.enterUpiCode}>
+          <TouchableOpacity
+            style={styles.enterUpiCode}
+            onPress={() => pressableClickWithVibration(() => navigation.navigate("EnterUPIID"))}
+          >
             <View style={styles.bottomContainerLeft}>
               <View style={styles.uploadQRImgContainer}>
                 <Ionicons name="at-outline" color={colors.textTertiary} size={25} />

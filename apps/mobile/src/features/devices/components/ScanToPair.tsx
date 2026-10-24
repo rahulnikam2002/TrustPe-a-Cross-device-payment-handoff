@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
 
   permissionContainer: {
     flex: 1,
-    minHeight: 400,
+    minHeight: 600,
     backgroundColor: colors.textPrimary,
     alignItems: "center",
     justifyContent: "center",
@@ -223,12 +223,12 @@ const styles = StyleSheet.create({
    */
 
   darkOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: "rgba(0,0,0,0.18)",
   },
 
   scannerContainer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: "center",
     justifyContent: "center",
   },

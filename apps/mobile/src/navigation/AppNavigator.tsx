@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { QRScannerScreen } from "../features/payment/screens/QRScannerScreen";
 import { AmountScreen } from "../features/payment/screens/AmountScreen";
 import { ApprovalScreen } from "../features/payment/screens/ApprovalScreen";
-import { PaymentDetailsScreen } from "../features/history/screens/PaymentDetailsScreen";
+// import { PaymentDetailsScreen } from "../features/history/screens/PaymentDetailsScreen";
 import { ProfileScreen } from "../features/settings/screens/ProfileScreen";
 import { AboutScreen } from "../features/settings/screens/AboutScreen";
 import { DeviceRegisterScreen } from "../features/devices/screens/DeviceRegister";
@@ -13,6 +13,8 @@ import { MainTabs } from "./MainTabs";
 import { RootStackParamList } from "./types";
 import { PrimaryDevicePairingScreen } from "../features/devices/screens/PrimaryDevicePairing";
 import { PaymentDevicePairingScreen } from "../features/devices/screens/PaymentDevicePairing";
+import { EnterUPIIDScreen } from "../features/payment/screens/EnterUPI.screen";
+import { PaymentDetailsScreen } from "../features/payment/screens/PaymentDetails.screen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -40,6 +42,8 @@ export function AppNavigator({ shouldShowDeviceRegistrationScreen = true }: AppN
       {/* <Stack.Screen name="PrimaryDevicePairing" component={PrimaryDevicePairingScreen} /> */}
       <Stack.Screen name="PrimaryDevicePairing" component={PrimaryDevicePairingScreen} />
       <Stack.Screen name="PaymentDevicePairing" component={PaymentDevicePairingScreen} />
+      <Stack.Screen name="EnterUPIID" component={EnterUPIIDScreen} />
+      <Stack.Screen name="PaymentDetails" component={PaymentDetailsScreen} />
 
       <Stack.Screen name="Main" component={MainTabs} />
 
@@ -56,14 +60,14 @@ export function AppNavigator({ shouldShowDeviceRegistrationScreen = true }: AppN
         }}
       />
 
-      <Stack.Screen
+      {/* <Stack.Screen
         name="PaymentDetails"
         component={PaymentDetailsScreen}
         options={{
           headerShown: true,
           title: "Payment Details",
         }}
-      />
+      /> */}
 
       <Stack.Screen
         name="Profile"

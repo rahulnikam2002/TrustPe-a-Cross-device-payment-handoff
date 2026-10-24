@@ -17,6 +17,7 @@
     "@trustpe/constants": "workspace:*",
     "@trustpe/logger": "workspace:*",
     "@trustpe/schemas": "workspace:*",
+    "@trustpe/types": "workspace:*",
     "@types/cookie-parser": "^1.4.10",
     "@types/jsonwebtoken": "^9.0.10",
     "cookie-parser": "^1.4.7",

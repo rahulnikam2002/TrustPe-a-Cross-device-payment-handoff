@@ -9,7 +9,7 @@ import { colors, radius, shadows, spacing, typography } from "../../../theme";
 import { Button, Card, SectionHeader } from "../../../shared/components";
 import { useDeviceStore } from "../../../shared/store/deviceStore";
 import { useMyDevices } from "../../devices/hooks/useDevices";
-import { DeviceType, PaymentStatus } from "../../../types";
+import { DeviceType } from "../../../types";
 import { RootStackParamList } from "../../../navigation/types";
 import { LivePaymentActivity } from "../../../shared/components/LivePaymentActivity";
 import { Spacer } from "../../../shared/components/Spacer";
@@ -19,6 +19,8 @@ import { TrustedDevicePanel } from "../../../shared/components/TrustedDevicePane
 import { recentPaymentsDummyData, trustedDevicesDummyData } from "../../../shared/data/dummyData";
 import { RecentPayments } from "../../../shared/components/RecentPayments";
 import { Header } from "../../../shared/components/MainHeader";
+import { PaymentStatus } from "@trustpe/types";
+import { useAuthStore } from "../../../shared/store/authStore";
 
 type Nav = NativeStackNavigationProp<RootStackParamList>;
 
@@ -27,7 +29,9 @@ export function HomeScreen() {
   const deviceId = useDeviceStore((state) => state.deviceId);
   // const deviceType = useDeviceStore((state) => state.deviceType);
   const deviceDetails = useDeviceStore((state) => state);
+  const authStore = useAuthStore((state) => state);
   const { data, isLoading, refetch, isRefetching } = useMyDevices(deviceId);
+  console.log("STORED DATA : ", JSON.stringify(deviceDetails), JSON.stringify(authStore));
 
   // const isPrimary = deviceType === DeviceType.PRIMARY;
   const pairedDevice = data?.pairedDevice ?? null;
@@ -44,10 +48,7 @@ export function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={["top", "left", "right"]}>
-      <ScrollView
-        contentContainerStyle={styles.content}
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
-      >
+      <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={isRefetching} />}>
         <View>
           <Header />
           <Spacer size={20} />

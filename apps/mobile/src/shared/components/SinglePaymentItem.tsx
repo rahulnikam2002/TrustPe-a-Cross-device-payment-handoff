@@ -5,9 +5,10 @@ import { colors, typography } from "../../theme";
 import { formatCurrency } from "../utils/formatters";
 import { Spacer } from "./Spacer";
 import { Ionicons } from "@expo/vector-icons";
-import { Payment, PaymentStatus } from "../../types";
+import { Payment } from "../../types";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { iconColors, iconMapper } from "../utils/iconMapper";
+import { PaymentStatus } from "@trustpe/types";
 
 interface SinglePaymentItemProps {
   payment: Payment;

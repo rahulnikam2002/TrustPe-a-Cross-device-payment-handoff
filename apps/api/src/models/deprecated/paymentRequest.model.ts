@@ -1,5 +1,6 @@
 import mongoose, { Schema, Document } from 'mongoose';
-import { PaymentStatus, PaymentMode } from '../types';
+import { PaymentMode } from '../types';
+import { PaymentStatus } from '@trustpe/types';
 
 export interface IPaymentRequest extends Document {
     merchantName: string;

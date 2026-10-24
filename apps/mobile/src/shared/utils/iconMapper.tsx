@@ -1,5 +1,5 @@
+import { categoryOfPayment } from "@trustpe/types";
 import { colors } from "../../theme";
-import { categoryOfPayment } from "../../types";
 import { Ionicons } from "@expo/vector-icons";
 
 const map: Record<categoryOfPayment, keyof typeof Ionicons.glyphMap> = {

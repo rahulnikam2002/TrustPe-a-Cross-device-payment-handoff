@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import { Payment, PaymentStatus, UpiPaymentData } from "../../types";
+import { Payment, UpiPaymentData } from "../../types";
 import { Card } from "./Card";
 import { colors, typography } from "../../theme";
 import { Ionicons } from "@expo/vector-icons";
