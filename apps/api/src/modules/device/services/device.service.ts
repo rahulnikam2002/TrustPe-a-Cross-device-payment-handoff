@@ -3,6 +3,7 @@ import { IDeviceService } from "./deive.service.interface";
 import { logger } from "../../../config/logger";
 import { IDeviceRepository } from "../repositories";
 import {
+    GetPairedDeviceInfoResponseDto,
     RegisterDeviceRequestDto,
     RegisterDeviceResponseDto,
 } from "../dto";
@@ -147,5 +148,19 @@ export class DeviceService implements IDeviceService {
             deviceType: device.deviceType,
             pairedDeviceId: device.pairedDeviceId
         };
+    }
+
+    async getPairedDevices(deviceId: string): Promise<GetPairedDeviceInfoResponseDto> {
+        const details = await this.findByDeviceId(deviceId);
+        return {
+            isPaired: details?.pairedDeviceId ? true : false,
+            pairedDevice: {
+                deviceId: details?.deviceId,
+                deviceName: details?.deviceName,
+                deviceType: details?.deviceType,
+                platform: details?.platform,
+            }
+        }
+
     }
 }
