@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
     minWidth: 200,
   },
   frameOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     alignItems: "center",
     justifyContent: "center",
   },

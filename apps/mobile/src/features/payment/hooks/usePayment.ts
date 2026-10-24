@@ -1,12 +1,18 @@
 import { useMutation } from '@tanstack/react-query';
 import { paymentApi } from '../../../shared/services/api/payment.api';
 import { PaymentStatus } from '@trustpe/types';
+import { paymentApis } from '../services/payments.api';
 // import { PaymentStatus } from '../../../types';
 
 export function useSendPaymentRequest() {
     return useMutation({
-        mutationFn: (payload: { merchantName: string; upiId: string; amount: number; note: string; deviceId?: string }) =>
-            paymentApi.sendRequest(payload),
+        mutationFn: paymentApis.sendPaymentRequest,
+        onError: (error) => {
+            console.log(error)
+        },
+        onSuccess: (data) => {
+            console.log(data)
+        }
     });
 }
 

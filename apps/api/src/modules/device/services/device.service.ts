@@ -155,7 +155,7 @@ export class DeviceService implements IDeviceService {
         return {
             isPaired: details?.pairedDeviceId ? true : false,
             pairedDevice: {
-                deviceId: details?.deviceId,
+                deviceId: details?.pairedDeviceId,
                 deviceName: details?.deviceName,
                 deviceType: details?.deviceType,
                 platform: details?.platform,
