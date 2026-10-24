@@ -1,4 +1,4 @@
-import { ConnectWithPrimaryDeviceRequestDto, ConnectWithPrimaryDeviceResponseDto, GeneratePairCodeResponseDto, GeneratePairingCodeDto, RegisterDeviceDto, RegisterDeviceResponseDto } from "@trustpe/types";
+import { ConnectWithPrimaryDeviceRequestDto, ConnectWithPrimaryDeviceResponseDto, GeneratePairCodeResponseDto, GeneratePairingCodeDto, GetPairedDeviceInfoResponseDto, RegisterDeviceDto, RegisterDeviceResponseDto } from "@trustpe/types";
 import { api } from "../../../shared/services/api/client";
 import { ApiResponse } from "../../../types";
 
@@ -16,5 +16,10 @@ export const deviceApi = {
     async pairDevice(payload: ConnectWithPrimaryDeviceRequestDto): Promise<ConnectWithPrimaryDeviceResponseDto> {
         const response = await api.post<ApiResponse<ConnectWithPrimaryDeviceResponseDto>>("/pairing/connect", payload);
         return response.data.data;
+    },
+
+    async getPairedDeviceInformation(deviceId: string): Promise<GetPairedDeviceInfoResponseDto> {
+        const response = await api.get<ApiResponse<GetPairedDeviceInfoResponseDto>>(`/device/paired/devices/${deviceId}`);
+        return response.data.data
     }
 };
