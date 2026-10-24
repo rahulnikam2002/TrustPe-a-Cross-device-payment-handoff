@@ -122,118 +122,99 @@ export class PairingDeviceService implements IPairingDeviceService {
 
         // Check if the trusted device is registered.
         const isTrustedDeviceRegistered =
-            await this.deviceService.findByDeviceId(
-                dto.paymentDeviceId,
-            );
+            await this.deviceService.findByDeviceId(dto.paymentDeviceId);
 
         if (!isTrustedDeviceRegistered) {
-            logger.warn(
-                `Connect with primary device failed: trusted device not registered. trustedDeviceId=${dto.paymentDeviceId}`,
-            );
-
             throw new BadRequestError(
                 `Trusted device with ID ${dto.paymentDeviceId} is not registered. Please register the device before attempting to connect.`,
             );
         }
 
         // Check if the trusted device is a payment device.
-        const isPaymentDevice =
-            await this.deviceService.checkDeviceType(
-                dto.paymentDeviceId,
-                DeviceType.PAYMENT,
-            );
+        const isPaymentDevice = await this.deviceService.checkDeviceType(
+            dto.paymentDeviceId,
+            DeviceType.PAYMENT,
+        );
 
         if (!isPaymentDevice) {
-            logger.warn(
-                `Connect with primary device failed: trusted device is not a payment device. trustedDeviceId=${dto.paymentDeviceId}`,
-            );
-
             throw new BadRequestError(
                 `Device with ID ${dto.paymentDeviceId} is not a payment device. Only payment devices can connect with primary devices.`,
             );
         }
 
-        // Check if this trusted device is already paired
-        // with a primary device.
+        // Check if this trusted device is already paired.
         const pairingDeviceStatus =
-            await this.pairingDeviceRepository
-                .getPairingStatusForPaymentDevice(
-                    dto.paymentDeviceId,
-                );
-
-        if (pairingDeviceStatus === PairedStatus.PAIRED) {
-            logger.warn(
-                `Connect with primary device rejected: trusted device is already paired. trustedDeviceId=${dto.paymentDeviceId}`,
+            await this.pairingDeviceRepository.getPairingStatusForPaymentDevice(
+                dto.paymentDeviceId,
             );
 
+        if (pairingDeviceStatus === PairedStatus.PAIRED) {
             throw new ConflictError(
                 `Device with ID ${dto.paymentDeviceId} is already paired with a primary device. Cannot connect with another primary device.`,
             );
         }
 
-        const hashedPairingCode =
-            hashPairingCode(dto.pairCode);
-
-        const mongoSession =
-            await mongoose.startSession();
+        const hashedPairingCode = hashPairingCode(dto.pairCode);
+        const mongoSession = await mongoose.startSession();
 
         try {
-            let savedDevicePairingData: IDevicePair;
+            let savedDevicePairingData: IDevicePair | undefined;
 
-            await mongoSession.withTransaction(
-                async () => {
-                    // Atomically claim the temporary pairing session.
-                    const pairingSession =
-                        await this.pairingDeviceRepository
-                            .getAndUpdatePairingSession(
-                                hashedPairingCode,
-                                mongoSession,
-                            );
+            await mongoSession.withTransaction(async () => {
+                // 1. Atomically claim the temporary pairing session.
+                const pairingSession =
+                    await this.pairingDeviceRepository.getAndUpdatePairingSession(
+                        hashedPairingCode,
+                        mongoSession,
+                    );
 
-                    if (!pairingSession) {
-                        logger.warn(
-                            `Connect with primary device failed: invalid, expired, or already used pairing code. pairCode=${dto.pairCode}`,
-                        );
+                if (!pairingSession) {
+                    logger.warn(
+                        `Connect with primary device failed: invalid, expired, or already used pairing code.`,
+                    );
 
-                        throw new NotFoundError(
-                            `Invalid pairing code provided. Please ensure the pairing code is correct and try again.`,
-                        );
-                    }
+                    throw new NotFoundError(
+                        "Invalid pairing code provided. Please ensure the pairing code is correct and try again.",
+                    );
+                }
 
-                    const completePairingDevice: IDevicePair = {
-                        pairedStatus: PairedStatus.PAIRED,
-                        primaryDeviceId:
-                            pairingSession.primaryDeviceId,
-                        trustedDeviceId:
-                            dto.paymentDeviceId,
-                        relationship:
-                            dto.relationship,
-                    };
+                // 2. Create the permanent pairing record.
+                const completePairingDevice: IDevicePair = {
+                    pairedStatus: PairedStatus.PAIRED,
+                    primaryDeviceId: pairingSession.primaryDeviceId,
+                    trustedDeviceId: dto.paymentDeviceId,
+                    relationship: dto.relationship,
+                };
 
-                    // Create permanent DevicePairing record.
-                    savedDevicePairingData =
-                        await this.pairingDeviceRepository
-                            .saveDevicePairingData(
-                                completePairingDevice,
-                                mongoSession,
-                            );
+                savedDevicePairingData =
+                    await this.pairingDeviceRepository.saveDevicePairingData(
+                        completePairingDevice,
+                        mongoSession,
+                    );
 
-                    // Delete temporary pairing session.
-                    await this.pairingDeviceRepository
-                        .deletePairingSessionById(
-                            pairingSession._id,
-                            mongoSession,
-                        );
-                },
-            );
+                // 3. Update pairedDeviceId on both device records.
+                await this.deviceService.updatePairedDeviceIds(
+                    pairingSession.primaryDeviceId,
+                    dto.paymentDeviceId,
+                    mongoSession,
+                );
+
+                // 4. Delete the temporary pairing session.
+                await this.pairingDeviceRepository.deletePairingSessionById(
+                    pairingSession._id,
+                    mongoSession,
+                );
+            });
+
+            if (!savedDevicePairingData) {
+                throw new Error("Pairing transaction completed without saving pairing data.");
+            }
 
             logger.info(
-                `Connect with primary device successful. trustedDeviceId=${dto.paymentDeviceId}, primaryDeviceId=${savedDevicePairingData!.primaryDeviceId}`,
+                `Connect with primary device successful. trustedDeviceId=${dto.paymentDeviceId}, primaryDeviceId=${savedDevicePairingData.primaryDeviceId}`,
             );
 
-            return this.mapToConnectResponseDto(
-                savedDevicePairingData!,
-            );
+            return this.mapToConnectResponseDto(savedDevicePairingData);
         } finally {
             await mongoSession.endSession();
         }
@@ -255,5 +236,13 @@ export class PairingDeviceService implements IPairingDeviceService {
             pairCode: pairingData.pairCode,
             expiresAt: pairingData.expiresAt,
         };
+    }
+
+    async findByTrustedDeviceId(deviceId: string): Promise<IDevicePair | null> {
+        const trustedDevice = await this.pairingDeviceRepository.findByTrustedDeviceId(deviceId);
+        if (!trustedDevice) {
+            throw new NotFoundError(`Device with ID ${deviceId}  not found.`,)
+        }
+        return trustedDevice;
     }
 }

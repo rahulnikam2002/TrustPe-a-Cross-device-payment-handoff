@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { colors, radius, spacing } from "../../theme";
 
 export type StatusChipStatus =
@@ -38,9 +38,22 @@ interface StatusChipProps {
   size?: "sm" | "md";
   showDot?: boolean;
   customText?: string;
+
+  // Optional new props
+  onPress?: () => void;
+  backgroundColor?: string;
+  textColor?: string;
 }
 
-export function StatusChip({ status, size = "md", showDot = true, customText }: StatusChipProps) {
+export function StatusChip({
+  status,
+  size = "md",
+  showDot = true,
+  customText,
+  onPress,
+  backgroundColor,
+  textColor,
+}: StatusChipProps) {
   const config = CONFIG[status as StatusChipStatus] ?? {
     label: status,
     bg: colors.neutralLight,
@@ -48,14 +61,26 @@ export function StatusChip({ status, size = "md", showDot = true, customText }: 
     dot: colors.textTertiary,
   };
 
-  return (
-    <View style={[styles.chip, { backgroundColor: config.bg }, size === "sm" && styles.chipSm]}>
-      {showDot && <View style={[styles.dot, { backgroundColor: config.dot }]}></View>}
-      <Text style={[styles.label, { color: config.fg }, size === "sm" && styles.labelSm]}>
-        {customText ? customText : config.label}
-      </Text>
-    </View>
+  const chipStyle = [styles.chip, { backgroundColor: backgroundColor ?? config.bg }, size === "sm" && styles.chipSm];
+
+  const labelStyle = [styles.label, { color: textColor ?? config.fg }, size === "sm" && styles.labelSm];
+
+  const content = (
+    <>
+      {showDot && <View style={[styles.dot, { backgroundColor: config.dot }]} />}
+      <Text style={labelStyle}>{customText ?? config.label}</Text>
+    </>
   );
+
+  if (onPress) {
+    return (
+      <Pressable onPress={onPress} style={chipStyle} accessibilityRole="button">
+        {content}
+      </Pressable>
+    );
+  }
+
+  return <View style={chipStyle}>{content}</View>;
 }
 
 interface BadgeProps {

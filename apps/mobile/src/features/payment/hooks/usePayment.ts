@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { paymentApi } from '../../../shared/services/api/payment.api';
-import { PaymentStatus } from '../../../types';
+import { PaymentStatus } from '@trustpe/types';
+// import { PaymentStatus } from '../../../types';
 
 export function useSendPaymentRequest() {
     return useMutation({

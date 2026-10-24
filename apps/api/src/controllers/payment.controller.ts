@@ -3,10 +3,10 @@ import { paymentService } from '../services/payment.service';
 import {
     CreatePaymentRequestBody,
     UpdatePaymentStatusBody,
-    PaymentStatus,
     PaginationQuery,
     ApiResponse,
 } from '../types';
+// import { PaymentStatus } from '@trustpe/types';
 
 export const paymentController = {
     async createRequest(

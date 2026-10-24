@@ -13,7 +13,7 @@ export type RootStackParamList = {
     Scanner: undefined;
     Amount: { upiData: UpiPaymentData };
     Approval: { payload: NotificationPayload };
-    PaymentDetails: { paymentRequestId: string };
+    PaymentDetails: { upiData: any };
     PairDevice: undefined;
     JoinDevice: undefined;
     Profile: undefined;
@@ -25,6 +25,7 @@ export type RootStackParamList = {
     DeviceRegisterStack: undefined;
     PrimaryDevicePairing: undefined;
     PaymentDevicePairing: undefined;
+    EnterUPIID: undefined;
 };
 
 export type MainTabParamList = {

@@ -5,8 +5,9 @@ import { buildUpiUri } from '../utils/upiParser';
 import { toast } from '../store/toastStore';
 import { useDeviceStore } from '../store/deviceStore';
 import { navigate } from '../../navigation/navigationRef';
-import { NotificationPayload, PaymentStatus } from '../../types';
+import { NotificationPayload } from '../../types';
 import { getErrorMessage } from './api/client';
+import { PaymentStatus } from '@trustpe/types';
 
 export const PAYMENT_REQUEST_CATEGORY = 'PAYMENT_REQUEST_ACTIONS';
 export const APPROVE_ACTION = 'approve';

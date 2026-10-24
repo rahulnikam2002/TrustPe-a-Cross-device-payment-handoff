@@ -1,3 +1,4 @@
+import { categoryOfPayment, PaymentStatus } from "@trustpe/types";
 import { RootStackParamList } from "../navigation/types";
 
 export enum DeviceType {
@@ -5,37 +6,37 @@ export enum DeviceType {
     PAYMENT = 'PAYMENT',
 }
 
-export enum PaymentStatus {
-    PENDING = 'Pending',
-    DELIVERED = 'Delivered',
-    OPENED = 'Opened',
-    APPROVED = 'Approved',
-    REJECTED = 'Rejected',
-    EXPIRED = 'Expired',
-    CANCELLED = 'Cancelled',
-}
+// export enum PaymentStatus {
+//     PENDING = 'Pending',
+//     DELIVERED = 'Delivered',
+//     OPENED = 'Opened',
+//     APPROVED = 'Approved',
+//     REJECTED = 'Rejected',
+//     EXPIRED = 'Expired',
+//     CANCELLED = 'Cancelled',
+// }
 
-export type categoryOfPayment =
-    | "Grocery Shop"
-    | "Store"
-    | "Restaurant"
-    | "Online Shopping"
-    | "Travel"
-    | "Entertainment"
-    | "Fule"
-    | "Utilities"
-    | "Education"
-    | "Healthcare"
-    | "Transport"
-    | "Banking"
-    | "Business"
-    | "Mobile Recharge"
-    | "Finance"
-    | "Shopping Mall"
-    | "Home Services"
-    | "Courier"
-    | "Bills"
-    | "Other";
+// export type categoryOfPayment =
+//     | "Grocery Shop"
+//     | "Store"
+//     | "Restaurant"
+//     | "Online Shopping"
+//     | "Travel"
+//     | "Entertainment"
+//     | "Fule"
+//     | "Utilities"
+//     | "Education"
+//     | "Healthcare"
+//     | "Transport"
+//     | "Banking"
+//     | "Business"
+//     | "Mobile Recharge"
+//     | "Finance"
+//     | "Shopping Mall"
+//     | "Home Services"
+//     | "Courier"
+//     | "Bills"
+//     | "Other";
 
 
 export interface UpiPaymentData {
@@ -125,4 +126,10 @@ export interface Payment extends UpiPaymentData {
     paymentTime?: string
     onPress?: () => void
     redirectScreen?: keyof RootStackParamList
+}
+
+export interface MerchantInfo {
+    merchantName: string;
+    upiId: string;
+    verified: boolean;
 }

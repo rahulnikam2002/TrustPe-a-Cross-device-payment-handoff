@@ -6,7 +6,6 @@ const config: ExpoConfig = {
   name: APPLICATION_CONFIG.name,
   slug: APPLICATION_CONFIG.slug,
   version: rootPkg.version,
-  sdkVersion: "54.0.0",
   scheme: APPLICATION_CONFIG.scheme,
   orientation: "portrait",
   icon: "./assets/TrustPe_App_Icon.png",
@@ -56,6 +55,11 @@ const config: ExpoConfig = {
       },
     ],
     "@react-native-google-signin/google-signin",
+    "expo-secure-store",
+    "expo-sharing",
+    "expo-font",
+    "expo-splash-screen",
+    "expo-status-bar",
     [
       "expo-image-picker",
       {

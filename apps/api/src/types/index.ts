@@ -1,18 +1,19 @@
+import { PaymentStatus } from "@trustpe/types";
 
 export enum NotificationTokenProvider {
     EXPO = 'EXPO',
     FCM = 'FCM',
 }
 
-export enum PaymentStatus {
-    PENDING = 'PENDING',
-    DELIVERED = 'DELIVERED',
-    OPENED = 'OPENED',
-    APPROVED = 'APPROVED',
-    REJECTED = 'REJECTED',
-    EXPIRED = 'EXPIRED',
-    CANCELLED = 'CANCELLED',
-}
+// export enum PaymentStatus {
+//     PENDING = 'PENDING',
+//     DELIVERED = 'DELIVERED',
+//     OPENED = 'OPENED',
+//     APPROVED = 'APPROVED',
+//     REJECTED = 'REJECTED',
+//     EXPIRED = 'EXPIRED',
+//     CANCELLED = 'CANCELLED',
+// }
 
 export enum PaymentMode {
     UPI = 'UPI',

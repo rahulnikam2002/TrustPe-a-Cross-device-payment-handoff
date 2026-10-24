@@ -16,4 +16,6 @@ export interface IPairingDeviceRepository {
     updatePairingSession(primaryDeviceId: string, data: IPairingSession): Promise<IPairingSession>;
     saveDevicePairingData(dto: IDevicePair, session: ClientSession,): Promise<IDevicePair>;
     deletePairingSessionById(sessionId: Types.ObjectId, session: ClientSession,): Promise<void>;
+    findByTrustedDeviceId(deviceId: string): Promise<IDevicePair | null>;
+
 }

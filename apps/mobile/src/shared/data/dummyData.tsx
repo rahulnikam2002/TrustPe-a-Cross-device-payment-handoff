@@ -1,4 +1,5 @@
-import { Payment, PaymentStatus, TrustedDevice } from "../../types";
+import { PaymentStatus } from "@trustpe/types";
+import { Payment, TrustedDevice } from "../../types";
 
 export const trustedDevicesDummyData: TrustedDevice[] = [
   {

@@ -1,5 +1,6 @@
 import { api } from './client';
-import { ApiResponse, PaymentRequest, PaymentStatus } from '../../../types';
+import { ApiResponse, PaymentRequest } from '../../../types';
+import { PaymentStatus } from '@trustpe/types';
 
 export interface PaginatedHistory {
     items: PaymentRequest[];

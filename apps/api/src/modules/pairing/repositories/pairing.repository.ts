@@ -137,4 +137,8 @@ export class PairingRepository implements IPairingDeviceRepository {
 
         return updatedSession as IPairingSession;
     }
+
+    async findByTrustedDeviceId(deviceId: string): Promise<IDevicePair | null> {
+        return await this.devicePairModel.findOne({ trustedDeviceId: deviceId }).lean().exec()
+    }
 }
