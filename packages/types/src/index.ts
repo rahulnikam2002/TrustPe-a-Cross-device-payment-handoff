@@ -125,3 +125,40 @@ export type categoryOfPayment =
     | "Courier"
     | "Bills"
     | "Other";
+
+export enum DeviceType {
+    PRIMARY = 'PRIMARY',
+    PAYMENT = 'PAYMENT',
+}
+
+export enum DevicePlatform {
+    ANDROID = 'ANDROID',
+    IOS = 'IOS',
+}
+
+export interface PairedDeviceInfoDto {
+    deviceId?: string;
+    deviceName?: string;
+    deviceType?: DeviceType;
+    platform?: DevicePlatform;
+}
+
+export interface GetPairedDeviceInfoResponseDto {
+    isPaired: boolean;
+    pairedDevice?: PairedDeviceInfoDto | null;
+}
+
+export interface SendPaymentRequestDto {
+    trustedDeviceId: string,
+    primaryDeviceId: string,
+    userId?: string,
+    merchantName?: string,
+    merchantUpiId: string,
+    amountPaise: number,
+    note: string,
+    category?: categoryOfPayment
+}
+
+export interface SendPaymentRequestResponseDto {
+    success: boolean
+}
