@@ -4,6 +4,7 @@ import { NextFunction, Request, Response } from "express";
 import { ResponseHandler } from "../../../responses/responseHandler";
 import { logger } from "../../../config/logger";
 import { sign, SignOptions } from "jsonwebtoken";
+import { NotFoundError } from "../../../errors";
 
 export class DeviceController {
     constructor(
@@ -18,6 +19,22 @@ export class DeviceController {
             const responseDto = await this.deviceService.registerDevice(dto);
 
             logger.info(`Device with ID ${dto.deviceId} registered successfully.`);
+            ResponseHandler.success(res, 201, responseDto, SUCCESS_MESSAGES.DEVICE_REGISTERED);
+        } catch (error) {
+            logger.error(`Error registering device: ${error}`);
+            next(error);
+        }
+    }
+
+    async getPairedDevices(req: Request, res: Response, next: NextFunction): Promise<void> {
+        try {
+            const deviceId = req.params.deviceId;
+            if (!deviceId) {
+                throw new NotFoundError("DeviceId not found")
+            }
+
+            const responseDto = await this.deviceService.getPairedDevices(deviceId as any);
+
             ResponseHandler.success(res, 201, responseDto, SUCCESS_MESSAGES.DEVICE_REGISTERED);
         } catch (error) {
             logger.error(`Error registering device: ${error}`);
