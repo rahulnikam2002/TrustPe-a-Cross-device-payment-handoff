@@ -56,7 +56,6 @@ export const RegisterDeviceInformation = ({ route }: Props) => {
 
       const finalDeiveId = await generateCryptoHash(payload);
       const pushNotificationToken = await getPushNotificationToken();
-      console.log("Push Notification Token:", pushNotificationToken);
       const apiPayload: RegisterDeviceDto = {
         deviceId: finalDeiveId,
         deviceName: DeviceInfo.DEVICE_MODEL_NAME ?? "Unknown Device",
