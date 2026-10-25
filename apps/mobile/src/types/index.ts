@@ -1,5 +1,6 @@
 import { categoryOfPayment, PaymentStatus } from "@trustpe/types";
 import { RootStackParamList } from "../navigation/types";
+import { Ionicons } from "@expo/vector-icons";
 
 export enum DeviceType {
     PRIMARY = 'PRIMARY',
@@ -132,6 +133,7 @@ export interface MerchantInfo {
     merchantName: string;
     upiId: string;
     verified: boolean;
+    icon?: keyof typeof Ionicons.glyphMap;
 }
 
 export interface IPaymentRequestPendingScreenData {
