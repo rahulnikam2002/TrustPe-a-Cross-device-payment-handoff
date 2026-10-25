@@ -133,3 +133,12 @@ export interface MerchantInfo {
     upiId: string;
     verified: boolean;
 }
+
+export interface IPaymentRequestPendingScreenData {
+    paymentRequestId: string | undefined,
+    merchantName: string,
+    merchantUpiId: string,
+    note?: string,
+    category?: categoryOfPayment,
+    amount: Number
+}
