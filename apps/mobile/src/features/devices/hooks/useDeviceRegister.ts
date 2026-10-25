@@ -22,7 +22,6 @@ export const useDeviceRegister = () => {
             logout()
         },
         onSuccess: (data) => {
-            console.log("Device registered successfully:", data);
             setDeviceData(data.deviceId, data.deviceName, data.platform, data.deviceType);
             navigation.navigate("Main");
         }
