@@ -10,6 +10,7 @@ import { MainTabParamList } from "./types";
 import { QRScannerScreen } from "../features/payment/screens/QRScannerScreen";
 import { PaymentScanner } from "../features/payment/screens/PaymentScanner";
 import { PaymentDetailsScreen } from "../features/payment/screens/PaymentDetails.screen";
+import { PaymentRequestPendingScreen } from "../features/payment/screens/PaymentRequestPendingScreen";
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
@@ -65,7 +66,7 @@ export function MainTabs() {
 
       <Tab.Screen name="Scan" component={PaymentScanner} />
 
-      <Tab.Screen name="Devices" component={PaymentDetailsScreen} />
+      <Tab.Screen name="Devices" component={PaymentRequestPendingScreen} />
 
       <Tab.Screen name="Settings" component={SettingsScreen} />
     </Tab.Navigator>

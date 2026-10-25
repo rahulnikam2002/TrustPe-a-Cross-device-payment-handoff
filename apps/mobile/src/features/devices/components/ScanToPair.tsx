@@ -90,9 +90,6 @@ export const ScanToPair = ({
 
     setScanned(true);
     setScannedData(data);
-
-    console.log("Scanned data:", data);
-
     bottomSheetRef.current?.present();
   };
 

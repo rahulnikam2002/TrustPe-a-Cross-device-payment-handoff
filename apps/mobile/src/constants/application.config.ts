@@ -10,3 +10,7 @@ export const DeviceInfo = {
     DEVICE_NAME: Device.deviceName,
     DEVICE_TYPE: Device.deviceType,
 }
+
+export const PAYMENTS = {
+    UPI_LIMIT: 100000
+}

@@ -19,8 +19,6 @@ export function PaymentHistoryScreen() {
   const { data, isLoading, isError, refetch, isRefetching, fetchNextPage, hasNextPage, isFetchingNextPage } =
     usePaymentHistory();
 
-  console.log("PaymentHistoryScreen data:", data?.pages[0]); // Debugging line to check the data structure
-
   const items: PaymentRequest[] = useMemo(() => data?.pages.flatMap((page) => page.items) ?? [], [data]);
 
   const filtered = useMemo(() => {

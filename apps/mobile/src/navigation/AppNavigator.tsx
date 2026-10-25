@@ -15,6 +15,7 @@ import { PrimaryDevicePairingScreen } from "../features/devices/screens/PrimaryD
 import { PaymentDevicePairingScreen } from "../features/devices/screens/PaymentDevicePairing";
 import { EnterUPIIDScreen } from "../features/payment/screens/EnterUPI.screen";
 import { PaymentDetailsScreen } from "../features/payment/screens/PaymentDetails.screen";
+import { PaymentRequestPendingScreen } from "../features/payment/screens/PaymentRequestPendingScreen";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -44,6 +45,7 @@ export function AppNavigator({ shouldShowDeviceRegistrationScreen = true }: AppN
       <Stack.Screen name="PaymentDevicePairing" component={PaymentDevicePairingScreen} />
       <Stack.Screen name="EnterUPIID" component={EnterUPIIDScreen} />
       <Stack.Screen name="PaymentDetails" component={PaymentDetailsScreen} />
+      <Stack.Screen name="PaymentRequestPending" component={PaymentRequestPendingScreen} />
 
       <Stack.Screen name="Main" component={MainTabs} />
 

@@ -12,5 +12,6 @@ export interface SendPaymentRequestDto {
 }
 
 export interface SendPaymentRequestResponseDto {
-    success: boolean
+    success: boolean,
+    paymentRequestId: string
 }

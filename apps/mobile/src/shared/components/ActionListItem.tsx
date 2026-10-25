@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View, Pressable, TouchableOpacity } from "react-native";
+import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { colors, spacing, typography } from "../../theme";
 import { pressableClickWithVibration } from "../utils/clicks";
-import { Card } from "./Card";
+import React from "react";
 
 type IoniconName = React.ComponentProps<typeof Ionicons>["name"];
 
@@ -11,13 +11,16 @@ interface ActionListItemProps {
   title: string;
   subtitle?: string;
   optional?: boolean;
-  onPress: () => void;
+  onPress?: () => void;
 
   // Optional customization
   iconBackgroundColor?: string;
   iconColor?: string;
   showChevron?: boolean;
   disabled?: boolean;
+
+  // Custom trailing element (overrides chevron)
+  customIcon?: React.ReactNode;
 }
 
 export const ActionListItem = ({
@@ -30,15 +33,21 @@ export const ActionListItem = ({
   iconColor = colors.primary,
   showChevron = true,
   disabled = false,
+  customIcon,
 }: ActionListItemProps) => {
   const handlePress = () => {
-    if (disabled) return;
+    if (disabled || !onPress) return;
 
     pressableClickWithVibration(onPress);
   };
 
   return (
-    <TouchableOpacity style={styles.card} onPress={handlePress}>
+    <TouchableOpacity
+      style={[styles.card, disabled && styles.disabled]}
+      onPress={handlePress}
+      disabled={disabled || !onPress}
+      activeOpacity={0.7}
+    >
       <View style={styles.content}>
         <View style={[styles.iconContainer, { backgroundColor: iconBackgroundColor }]}>
           <Ionicons name={icon} size={20} color={iconColor} />
@@ -61,10 +70,15 @@ export const ActionListItem = ({
         </View>
       </View>
 
-      {showChevron && (
-        <View style={styles.chevronContainer}>
-          <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
-        </View>
+      {customIcon ? (
+        <View style={styles.customIconContainer}>{customIcon}</View>
+      ) : (
+        showChevron &&
+        onPress && (
+          <View style={styles.chevronContainer}>
+            <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
+          </View>
+        )
       )}
     </TouchableOpacity>
   );
@@ -98,7 +112,7 @@ const styles = StyleSheet.create({
   textContainer: {
     flex: 1,
     justifyContent: "center",
-    gap: 3,
+    // gap: 1,
   },
 
   titleRow: {
@@ -125,6 +139,12 @@ const styles = StyleSheet.create({
   },
 
   chevronContainer: {
+    marginLeft: spacing.sm,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  customIconContainer: {
     marginLeft: spacing.sm,
     alignItems: "center",
     justifyContent: "center",

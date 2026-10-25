@@ -1,6 +1,7 @@
 import { categoryOfPayment, PaymentStatus } from "@trustpe/types";
 
 export interface IPaymentRequest {
+    _id?: string,
     primaryDeviceId: string;
     trustedDeviceId: string;
     userId: string;

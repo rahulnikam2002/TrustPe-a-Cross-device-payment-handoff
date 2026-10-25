@@ -8,10 +8,9 @@ export function useSendPaymentRequest() {
     return useMutation({
         mutationFn: paymentApis.sendPaymentRequest,
         onError: (error) => {
-            console.log(error)
+            console.log("console.error()", error)
         },
         onSuccess: (data) => {
-            console.log(data)
         }
     });
 }

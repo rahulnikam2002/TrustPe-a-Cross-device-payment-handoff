@@ -36,7 +36,7 @@ export class PaymentRequestService implements IPaymentRequestService {
 
         logger.info("[PAYMENT SERVICE] - Registering payment request to databse");
         const paymentRequest = await this.paymentRequestRepository.sendPaymentRequest(dto, PaymentStatus.PENDING);
-        if (!paymentRequest) {
+        if (!paymentRequest || !paymentRequest._id) {
             logger.error("[PAYMENT SERVICE] - Unable to create Payment Request in Database")
             throw new Error("Unable to create Payment Request in Databases")
         }
@@ -50,7 +50,8 @@ export class PaymentRequestService implements IPaymentRequestService {
             merchantUpiId: dto.merchantUpiId,
         })
         return {
-            success: true
+            success: true,
+            paymentRequestId: paymentRequest._id
         }
     }
 }

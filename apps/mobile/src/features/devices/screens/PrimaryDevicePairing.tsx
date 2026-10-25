@@ -69,8 +69,6 @@ export const PrimaryDevicePairingScreen = () => {
       return;
     }
 
-    console.log("New pairing code:", data.pairCode);
-
     setQRCodeValue(data.pairCode);
     const remainingSeconds = Math.max(0, Math.floor((new Date(data.expiresAt).getTime() - Date.now()) / 1000));
     setExpiresAt(remainingSeconds);
