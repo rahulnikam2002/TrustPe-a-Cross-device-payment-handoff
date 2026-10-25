@@ -1,5 +1,5 @@
 import { DeviceRole } from '@trustpe/types';
-import { NotificationPayload, UpiPaymentData } from '../types';
+import { IPaymentRequestPendingScreenData, NotificationPayload, UpiPaymentData } from '../types';
 
 export type AuthStackParamList = {
     Login: undefined;
@@ -26,6 +26,7 @@ export type RootStackParamList = {
     PrimaryDevicePairing: undefined;
     PaymentDevicePairing: undefined;
     EnterUPIID: undefined;
+    PaymentRequestPending: IPaymentRequestPendingScreenData
 };
 
 export type MainTabParamList = {
