@@ -14,8 +14,6 @@ export const useDevicePairing = () => {
         toast.error("Already Paired");
       }
     },
-    onSuccess: (data) => {
-      console.log("Device paired successfully:", data);
-    },
+    onSuccess: (data) => {},
   });
 };
