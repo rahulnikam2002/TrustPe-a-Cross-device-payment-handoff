@@ -23,7 +23,6 @@ export const PaymentDevicePairingScreen = () => {
   const auth = useAuthStore((state) => state);
 
   const handlePairDevice = (pairCode: string, relationShip: DevicePairRelationship) => {
-    console.log("Pairing device with code:", pairCode, "and relationship:", relationShip);
     if (!deviceDetails.deviceId) {
       auth.logout();
       return;
