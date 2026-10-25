@@ -1,6 +1,8 @@
 import React, { forwardRef, useRef, useState } from "react";
 import { Animated, Pressable, StyleSheet, Text, TextInput, TextInputProps, View } from "react-native";
+import { BottomSheetTextInput } from "@gorhom/bottom-sheet";
 import { Ionicons } from "@expo/vector-icons";
+
 import { colors, radius, spacing, typography } from "../../theme";
 
 interface InputProps extends TextInputProps {
@@ -10,10 +12,24 @@ interface InputProps extends TextInputProps {
   icon?: keyof typeof Ionicons.glyphMap;
   fullWidth?: boolean;
   width?: number;
+  bottomSheetInput?: boolean;
 }
 
 export const Input = forwardRef<TextInput, InputProps>(function Input(
-  { label, error, helperText, icon, style, onFocus, onBlur, secureTextEntry, fullWidth = true, width, ...rest },
+  {
+    label,
+    error,
+    helperText,
+    icon,
+    style,
+    onFocus,
+    onBlur,
+    secureTextEntry,
+    fullWidth = true,
+    width,
+    bottomSheetInput = false,
+    ...rest
+  },
   ref,
 ) {
   const [focused, setFocused] = useState(false);
@@ -34,22 +50,14 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
     outputRange: [colors.neutralLight, error ? colors.danger : colors.primary],
   });
 
-  const handleContainerPress = () => {
-    if (typeof ref === "function") {
-      // The ref is managed by React.
-      // Pressing the container will be handled
-      // naturally by the TextInput when possible.
-    }
-  };
+  // Use Gorhom's input inside a BottomSheet; otherwise use TextInput.
+  const InputComponent = bottomSheetInput ? BottomSheetTextInput : TextInput;
 
   return (
     <View style={[styles.wrapper, fullWidth && styles.fullWidth, width !== undefined && { width }]}>
       {label ? <Text style={styles.label}>{label}</Text> : null}
 
-      <Pressable
-        onPress={handleContainerPress}
-        style={[styles.pressable, fullWidth && styles.fullWidth, width !== undefined && { width }]}
-      >
+      <Pressable style={[styles.pressable, fullWidth && styles.fullWidth, width !== undefined && { width }]}>
         <Animated.View
           style={[
             styles.container,
@@ -68,8 +76,8 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
             />
           ) : null}
 
-          <TextInput
-            ref={ref}
+          <InputComponent
+            ref={ref as React.Ref<TextInput>}
             placeholderTextColor={colors.textTertiary}
             style={[typography.body, styles.input, fullWidth && styles.inputFullWidth, style]}
             textAlignVertical="center"
@@ -102,7 +110,6 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
       {error ? (
         <View style={styles.messageRow}>
           <Ionicons name="alert-circle" size={13} color={colors.danger} />
-
           <Text style={styles.error}>{error}</Text>
         </View>
       ) : helperText ? (
@@ -112,17 +119,16 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   );
 });
 
+Input.displayName = "Input";
+
 const styles = StyleSheet.create({
   wrapper: {},
-
   fullWidth: {
     width: "100%",
   },
-
   pressable: {
     alignSelf: "flex-start",
   },
-
   label: {
     fontSize: 12,
     fontWeight: "600",
@@ -131,7 +137,6 @@ const styles = StyleSheet.create({
     letterSpacing: 0.4,
     marginBottom: spacing.xs,
   },
-
   container: {
     flexDirection: "row",
     alignItems: "center",
@@ -142,16 +147,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     gap: spacing.xs,
   },
-
   containerError: {
     backgroundColor: colors.dangerLight,
   },
-
   icon: {
     marginRight: spacing.xxs,
     alignSelf: "center",
   },
-
   input: {
     padding: 0,
     margin: 0,
@@ -161,24 +163,20 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     includeFontPadding: false,
   },
-
   inputFullWidth: {
     flex: 1,
   },
-
   messageRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.xxs,
     marginTop: spacing.xxs,
   },
-
   error: {
     fontSize: 12,
     color: colors.danger,
     fontWeight: "500",
   },
-
   helper: {
     fontSize: 12,
     color: colors.textTertiary,
