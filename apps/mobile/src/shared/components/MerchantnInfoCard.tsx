@@ -8,7 +8,7 @@ import { iconColors, iconMapper } from "../utils/iconMapper";
 import { VerifiedBadge } from "./VerifiedBadge";
 import { Spacer } from "./Spacer";
 
-export const MerchantInfoCard = ({ merchantName, upiId, verified }: MerchantInfo) => {
+export const MerchantInfoCard = ({ merchantName, upiId, verified, icon }: MerchantInfo) => {
   const verifiedText = verified ? "Verified Merchant" : "Merchant Not Verified";
   return (
     <Card>
@@ -16,7 +16,7 @@ export const MerchantInfoCard = ({ merchantName, upiId, verified }: MerchantInfo
         {/* <SectionHeader title="Merchant Information" /> */}
         <View style={styles.merchantInfoCardContent}>
           <View style={styles.merchantInfoCardIcon}>
-            <Ionicons name={iconMapper("Store")} size={25} color={iconColors("Store").color} />
+            <Ionicons name={icon ?? iconMapper("Store")} size={25} color={iconColors("Store").color} />
           </View>
           <View>
             <Text style={styles.merchantInfoCardTitle}>{merchantName}</Text>
