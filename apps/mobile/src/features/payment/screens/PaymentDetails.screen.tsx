@@ -37,6 +37,9 @@ import { colors, radius, spacing, typography } from "../../../theme";
 import type { IPaymentRequestPendingScreenData, UpiPaymentData } from "../../../types";
 import type { categoryOfPayment, SendPaymentRequestDto } from "@trustpe/types";
 
+import { PaymentNoteBottomSheetContent } from "../components/PaymentNoteBottomSheetContent";
+import { PaymentCategoryBottomSheetContent } from "../components/PaymentCategoryBottomSheetContent";
+
 type PaymentDetailsRouteParams = {
   PaymentDetails: {
     upiData: UpiPaymentData;
@@ -56,7 +59,6 @@ type AdditionalAction = {
   iconColor: string;
   backgroundColor: string;
   onPress?: () => void;
-  bottomSheetRef?: React.RefObject<BottomSheetHandle | null>;
 };
 
 const getAdditionalActions = ({
@@ -67,28 +69,35 @@ const getAdditionalActions = ({
 }: {
   paymentNote: string;
   onAddNote: () => void;
-  category: string;
+  category: categoryOfPayment | undefined;
   onSelectCategory: () => void;
-}): AdditionalAction[] => [
-  {
-    id: "note",
-    icon: "document-text-outline",
-    title: "Add Note",
-    subtitle: paymentNote || "Add a note for this payment",
-    iconColor: iconColors("Courier").color,
-    backgroundColor: iconColors("Courier").backgroundColor,
-    onPress: onAddNote,
-  },
-  {
-    id: "category",
-    icon: "pricetag-outline",
-    title: "Payment Category",
-    subtitle: category || "Choose a payment category",
-    iconColor: iconColors("Business").color,
-    backgroundColor: iconColors("Business").backgroundColor,
-    onPress: onSelectCategory,
-  },
-];
+}): AdditionalAction[] => {
+  // Derive the category icon and colors from the selected category.
+  const categoryIcon = category ? iconMapper(category) : "pricetag-outline";
+
+  const categoryColors = category ? iconColors(category) : iconColors("Business");
+
+  return [
+    {
+      id: "note",
+      icon: "document-text-outline",
+      title: "Add Note",
+      subtitle: paymentNote || "Add a note for this payment",
+      iconColor: iconColors("Courier").color,
+      backgroundColor: iconColors("Courier").backgroundColor,
+      onPress: onAddNote,
+    },
+    {
+      id: "category",
+      icon: categoryIcon,
+      title: "Payment Category",
+      subtitle: category || "Choose a payment category",
+      iconColor: categoryColors.color,
+      backgroundColor: categoryColors.backgroundColor,
+      onPress: onSelectCategory,
+    },
+  ];
+};
 
 export const PaymentDetailsScreen = () => {
   const navigation = useNavigation<PaymentDetailsNavigation>();
@@ -108,14 +117,13 @@ export const PaymentDetailsScreen = () => {
   const [paymentNote, setPaymentNote] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Synchronous lock: prevents multiple submissions before React rerenders.
+  // Prevent multiple submissions before React rerenders.
   const submissionLock = useRef(false);
 
-  // Bottom Sheet refs
+  // Bottom Sheet refs.
   const notesBottomSheetRef = useRef<BottomSheetHandle>(null);
   const categoryBottomSheetRef = useRef<BottomSheetHandle>(null);
 
-  // Subscribe only to the required Zustand field.
   const deviceId = useDeviceStore((state) => state.deviceId);
 
   const {
@@ -152,14 +160,27 @@ export const PaymentDetailsScreen = () => {
     setAmount(cleaned);
   }, []);
 
+  const handleOpenNotesBottomSheet = useCallback(() => {
+    notesBottomSheetRef.current?.present();
+  }, []);
+
+  const handleCloseNotesBottomSheet = useCallback(() => {
+    notesBottomSheetRef.current?.dismiss();
+  }, []);
+
+  const handleOpenCategoryBottomSheet = useCallback(() => {
+    categoryBottomSheetRef.current?.present();
+  }, []);
+
+  const handleCloseCategoryBottomSheet = useCallback(() => {
+    categoryBottomSheetRef.current?.dismiss();
+  }, []);
+
   const handleSendPaymentRequest = useCallback(async () => {
-    // IMPORTANT: Check the ref first. Unlike state, this lock updates
-    // synchronously, even before React rerenders the screen.
     if (submissionLock.current || isPending) {
       return;
     }
 
-    // Validate before acquiring the lock; these checks are synchronous.
     const validationError = validateAmount(amount);
 
     if (validationError) {
@@ -195,7 +216,7 @@ export const PaymentDetailsScreen = () => {
       return;
     }
 
-    // Acquire the lock BEFORE the first await.
+    // Acquire the lock before awaiting the API request.
     submissionLock.current = true;
     setIsSubmitting(true);
 
@@ -228,11 +249,8 @@ export const PaymentDetailsScreen = () => {
       navigation.navigate("PaymentRequestPending", transferPayload);
     } catch (error) {
       console.error("Payment request creation failed", error);
-
       toast.warning("Failed to send payment request. Please try again.");
     } finally {
-      // Always release the lock, including on errors or early returns
-      // from inside the try block.
       submissionLock.current = false;
       setIsSubmitting(false);
     }
@@ -250,31 +268,11 @@ export const PaymentDetailsScreen = () => {
     navigation,
   ]);
 
-  const handleAdditionalAction = useCallback((actionId: string) => {
-    if (actionId === "note") {
-      handleOpenNotesBottomSheet();
-      return;
-    }
-
-    if (actionId === "category") {
-      handleOpenCategoryBottomSheet();
-    }
-  }, []);
-
-  // Bottom Sheets handler
-  const handleOpenNotesBottomSheet = useCallback(() => {
-    notesBottomSheetRef.current?.present();
-  }, []);
-
-  const handleOpenCategoryBottomSheet = useCallback(() => {
-    categoryBottomSheetRef.current?.present();
-  }, []);
-
   const additionalActions = getAdditionalActions({
     onAddNote: handleOpenNotesBottomSheet,
     onSelectCategory: handleOpenCategoryBottomSheet,
-    category: paymentNote,
-    paymentNote: paymentNote,
+    category: paymentCategory,
+    paymentNote,
   });
 
   return (
@@ -364,7 +362,7 @@ export const PaymentDetailsScreen = () => {
                 subtitle={action.subtitle}
                 iconBackgroundColor={action.backgroundColor}
                 iconColor={action.iconColor}
-                onPress={() => handleAdditionalAction(action.id)}
+                onPress={action.onPress}
               />
             ))}
           </Card>
@@ -404,13 +402,26 @@ export const PaymentDetailsScreen = () => {
         </ScrollView>
 
         {/* Notes Bottom Sheet */}
-        <BottomSheet ref={notesBottomSheetRef} snapPoints={["80%"]}>
-          <Text>Hello</Text>
+        <BottomSheet ref={notesBottomSheetRef} snapPoints={["50%"]} contentPadding={10} keyboardBehavior="interactive">
+          <PaymentNoteBottomSheetContent
+            paymentNote={paymentNote}
+            onChangeNote={setPaymentNote}
+            onSave={handleCloseNotesBottomSheet}
+          />
         </BottomSheet>
 
         {/* Category Bottom Sheet */}
-        <BottomSheet ref={categoryBottomSheetRef} snapPoints={["80%"]}>
-          <Text>Hello</Text>
+        <BottomSheet
+          ref={categoryBottomSheetRef}
+          snapPoints={["80%"]}
+          contentPadding={10}
+          keyboardBehavior="interactive"
+        >
+          <PaymentCategoryBottomSheetContent
+            category={paymentCategory}
+            onChangeCategory={setPaymentCategory}
+            onSave={handleCloseCategoryBottomSheet}
+          />
         </BottomSheet>
       </KeyboardAvoidingView>
     </View>
