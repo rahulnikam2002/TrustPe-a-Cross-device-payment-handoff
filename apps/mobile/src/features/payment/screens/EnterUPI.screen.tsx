@@ -50,9 +50,7 @@ export const EnterUPIIDScreen = () => {
 
   const [upiId, setUPIId] = useState("");
 
-  const handleUPISelect = (upiId: string) => {
-    console.log("Selected UPI ID:", upiId);
-  };
+  const handleUPISelect = (upiId: string) => {};
 
   return (
     <View style={styles.container}>
