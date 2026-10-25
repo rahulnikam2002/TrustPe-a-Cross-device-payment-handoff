@@ -11,7 +11,6 @@ export const useGeneratePairingCode = () => {
             console.error("Failed to generate pairing code:", error.message);
         },
         onSuccess: (data) => {
-            console.log("Pairing code generated successfully:", data)
         }
     })
 }
