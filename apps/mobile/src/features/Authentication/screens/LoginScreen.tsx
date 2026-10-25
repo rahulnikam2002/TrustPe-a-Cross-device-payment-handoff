@@ -50,8 +50,6 @@ export const LoginScreen = () => {
   const handleGoogleLogin = async () => {
     try {
       // const user = await GoogleAuthService.signIn();
-
-      console.log("user");
     } catch (error) {
       console.error(error);
     }
