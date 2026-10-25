@@ -1,5 +1,5 @@
 import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef } from "react";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, ViewStyle } from "react-native";
 import {
   BottomSheetBackdrop,
   BottomSheetBackdropProps,
@@ -7,7 +7,6 @@ import {
   BottomSheetScrollView,
 } from "@gorhom/bottom-sheet";
 import type { KEYBOARD_BEHAVIOR } from "@gorhom/bottom-sheet";
-
 import { colors, spacing, typography } from "../../theme";
 
 export interface BottomSheetHandle {
@@ -25,6 +24,8 @@ interface BottomSheetProps {
   enablePanDownToClose?: boolean;
   keyboardBehavior?: keyof typeof KEYBOARD_BEHAVIOR;
   onDismiss?: () => void;
+  contentPadding?: ViewStyle["padding"];
+  contentContainerStyle?: ViewStyle;
 }
 
 export const BottomSheet = forwardRef<BottomSheetHandle, BottomSheetProps>(
@@ -37,18 +38,25 @@ export const BottomSheet = forwardRef<BottomSheetHandle, BottomSheetProps>(
       enablePanDownToClose = true,
       keyboardBehavior = "interactive",
       onDismiss,
+      contentPadding = spacing.xxl,
+      contentContainerStyle,
     },
     ref,
   ) => {
     const modalRef = useRef<GorhomBottomSheetModal>(null);
+
     const points = useMemo(() => snapPoints ?? ["50%"], [snapPoints]);
 
-    useImperativeHandle(ref, () => ({
-      present: () => modalRef.current?.present(),
-      dismiss: () => modalRef.current?.dismiss(),
-      expand: () => modalRef.current?.expand(),
-      snapToIndex: (snapIndex: number) => modalRef.current?.snapToIndex(snapIndex),
-    }));
+    useImperativeHandle(
+      ref,
+      () => ({
+        present: () => modalRef.current?.present(),
+        dismiss: () => modalRef.current?.dismiss(),
+        expand: () => modalRef.current?.expand(),
+        snapToIndex: (snapIndex: number) => modalRef.current?.snapToIndex(snapIndex),
+      }),
+      [],
+    );
 
     const renderBackdrop = useCallback(
       (props: BottomSheetBackdropProps) => (
@@ -74,11 +82,13 @@ export const BottomSheet = forwardRef<BottomSheetHandle, BottomSheetProps>(
       >
         <BottomSheetScrollView
           style={styles.content}
-          contentContainerStyle={styles.contentContainer}
+          contentContainerStyle={[styles.contentContainer, { padding: contentPadding }, contentContainerStyle]}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
           showsVerticalScrollIndicator={false}
         >
           {title ? <Text style={[typography.title3, styles.title]}>{title}</Text> : null}
+
           {children}
         </BottomSheetScrollView>
       </GorhomBottomSheetModal>
@@ -92,9 +102,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
   },
-  contentContainer: {
-    padding: spacing.xxl,
-  },
+  contentContainer: {},
   title: {
     marginBottom: spacing.md,
   },
